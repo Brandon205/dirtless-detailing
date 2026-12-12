@@ -80,7 +80,7 @@ const page = {
     steps: [
       { title: "Expose hidden dirt", text: <>Blow out all hidden dirt and debris to get areas that are hard to reach with a vacuum.</> },
       { title: "Vacuum vehicle", text: <>Thoroughly vacuum every crack and crevice of the vehicle.</> },
-      { title: "Carpet reconditioning/extraction", text: <>Using our wide array of carpet cleaning chemicals, remove & extract all of stains that we can.</> },
+      { title: "Carpet reconditioning and extraction", text: <>Using our wide array of carpet cleaning chemicals, remove & extract all of stains that we can.</> },
       { title: "Door jambs", text: <>Thoroughly clean and rinse out all door jambs.</> },
       { title: "Wipe down plastics and leathers", text: <>We will clean and degrease all plastics and leather seats.</> },
       { title: "Window cleaning", text: <>Clean all windows and other glass, removing any streaking possibly left behind from the previous steps.</> }

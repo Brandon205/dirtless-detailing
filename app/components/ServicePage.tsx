@@ -131,7 +131,7 @@ export function ServicePage({ slug, schema, hero, options, about, process, faq, 
                 <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent font-extrabold text-on-accent">
                   {i + 1}
                 </span>
-                <div>
+                <div className="min-w-0 break-words">
                   <h3 className="text-lg font-bold">{s.title}</h3>
                   <p className="mt-1 leading-relaxed text-zinc-300">{s.text}</p>
                 </div>

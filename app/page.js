@@ -8,6 +8,7 @@ import { Badge } from "./components/ui/Badge";
 import { Button } from "./components/ui/Button";
 import { CtaBand } from "./components/ui/CtaBand";
 import { Faq } from "./components/ui/Faq";
+import { heroScrimClass } from "./components/ui/PageHero";
 import { Section, containerClass } from "./components/ui/Section";
 import { SectionHeader } from "./components/ui/SectionHeader";
 import { ServiceCard } from "./components/ui/ServiceCard";
@@ -99,7 +100,7 @@ export default function Home() {
     <div className="bg-page text-ink">
       <HomePageSchema />
 
-      <HeroSlider images={heroImages} overlayClassName="bg-black/55" className="h-auto min-h-[640px] lg:h-[90vh] lg:min-h-[680px]">
+      <HeroSlider images={heroImages} overlayClassName={heroScrimClass} className="h-auto min-h-[640px] lg:h-[90vh] lg:min-h-[680px]">
         <div className={`${containerClass} relative z-50 py-32 lg:py-24`}>
           <p className="text-eyebrow font-bold uppercase text-accent">Buckley, WA · Mobile from Kent to Graham</p>
           <h1 className="mt-4 max-w-4xl text-balance text-hero-sm font-extrabold text-white md:text-hero">Your Ceramic Coating & Auto Detailing Specialists</h1>

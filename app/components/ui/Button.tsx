@@ -11,7 +11,7 @@ const base =
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-accent text-on-accent hover:bg-accent-hover",
   secondary: "border border-zinc-600 text-ink hover:bg-zinc-800",
-  link: "min-h-0 rounded-sm font-semibold text-accent-hover hover:text-accent hover:underline"
+  link: "inline min-h-0 rounded-sm font-semibold text-accent-hover hover:text-accent hover:underline"
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -41,7 +41,11 @@ export function Button({ variant = "primary", size = "md", href, className, chil
   const content = (
     <>
       {children}
-      {variant === "link" && <span aria-hidden="true">→</span>}
+      {variant === "link" && (
+        <span aria-hidden="true" className="ml-1.5 inline-block">
+          →
+        </span>
+      )}
     </>
   );
 

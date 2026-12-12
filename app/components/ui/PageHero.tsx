@@ -3,6 +3,12 @@ import Image from "next/image";
 import { Button } from "./Button";
 import { containerClass } from "./Section";
 
+/**
+ * Darkens a hero photo so white text reads on any image. Phones get an even, heavier tint because the
+ * text spans the whole width; wider screens fade from dark behind the text to lighter on the right.
+ */
+export const heroScrimClass = "bg-black/70 lg:bg-transparent lg:bg-linear-to-r lg:from-black/85 lg:via-black/60 lg:to-black/30";
+
 type Props = {
   eyebrow: string;
   title: string;
@@ -22,7 +28,7 @@ export function PageHero({ eyebrow, title, lead, image, alt = "", sideImage, sid
   return (
     <section className="relative isolate overflow-hidden bg-page">
       <Image src={image} alt={alt} fill priority sizes="100vw" quality={75} className="-z-20 object-cover" />
-      <div className="absolute inset-0 -z-10 bg-black/55" />
+      <div className={`absolute inset-0 -z-10 ${heroScrimClass}`} />
       <div
         className={`${containerClass} grid items-center gap-10 pb-16 pt-32 lg:grid-cols-[1fr_auto] lg:pb-20 lg:pt-36 ${sideImage ? "lg:min-h-[600px]" : ""}`}
       >

@@ -101,7 +101,7 @@ export default function ProductsPage({ initialCategory }: { initialCategory?: st
         ) : (
           <div className="rounded-2xl border border-panel-line bg-panel p-8 text-center">
             <p className="text-lg">No products in this category yet.</p>
-            <Button variant="link" className="mt-4" onClick={() => setSelectedCategory("All")}>
+            <Button variant="link" className="mt-4 inline-block" onClick={() => setSelectedCategory("All")}>
               View all products
             </Button>
           </div>

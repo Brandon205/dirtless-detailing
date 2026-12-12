@@ -32,8 +32,8 @@ function ServiceList({ category }) {
 export default function Footer() {
   return (
     <footer className="border-t border-line bg-page text-ink">
-      <div className={`${containerClass} grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]`}>
-        <div>
+      <div className={`${containerClass} grid grid-cols-2 gap-x-6 gap-y-10 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]`}>
+        <div className="col-span-2 lg:col-span-1">
           <Link href="/" className="inline-block">
             <Image src="/assets/images/showcase/splatTextLeft.png" alt="Dirt-Less Detailing home" width={160} height={160} />
           </Link>
@@ -64,7 +64,7 @@ export default function Footer() {
           <ServiceList category="exterior" />
         </div>
 
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <p className={label}>Contact</p>
           <ul className="space-y-3 text-zinc-400">
             <li>
