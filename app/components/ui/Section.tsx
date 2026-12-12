@@ -15,7 +15,7 @@ type Props = {
 /** A full-width page band. Alternate tone="base" and tone="surface" down the page. */
 export function Section({ tone = "base", id, className, containerClassName, children }: Props) {
   return (
-    <section id={id} className={cn("border-t border-line py-16 text-ink md:py-24", tone === "surface" ? "bg-surface" : "bg-page", className)}>
+    <section id={id} className={cn("border-t border-line py-16 text-ink md:py-24", tone === "surface" ? "bg-surface [--panel-bg:var(--color-raised)] [--panel-line:var(--color-line-strong)]" : "bg-page", className)}>
       <div className={cn(containerClass, containerClassName)}>{children}</div>
     </section>
   );

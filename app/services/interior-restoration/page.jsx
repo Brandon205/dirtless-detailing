@@ -139,16 +139,11 @@ const page = {
       "Mold spore elimination",
       "Professional ozone treatment"
     ],
-    note: (
-      <>
-        Want the exterior done as well? Book an interior and exterior detail and we&apos;ll get your entire vehicle looking like new in just one day. Check out
-        our{" "}
-        <a href="/services/exterior" className="font-semibold text-accent-hover hover:underline">
-          Exterior Decon Wash
-        </a>
-        .
-      </>
-    )
+    note: {
+      text: "Want the exterior done too? Book an interior and exterior detail and we'll have your whole vehicle looking like new in one day.",
+      href: "/services/exterior",
+      label: "See the Exterior Decon Wash"
+    }
   },
   results: {
     title: "Back to the way your car should be",

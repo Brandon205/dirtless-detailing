@@ -41,7 +41,7 @@ export default function ImageGallery({ images, altLabel = "Gallery", className }
             type="button"
             onClick={() => setOpen(index)}
             aria-label={`View larger: ${altFor(image, index)}`}
-            className="group relative aspect-square overflow-hidden rounded-xl border border-line bg-surface"
+            className="group relative aspect-square overflow-hidden rounded-xl border border-panel-line bg-panel"
           >
             <Image
               src={image.src}

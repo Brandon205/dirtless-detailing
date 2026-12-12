@@ -17,14 +17,14 @@ export function ServiceCard({ service, sizes = "(min-width: 1024px) 25vw, (min-w
   return (
     <article
       className={cn(
-        "row-span-6 grid grid-rows-subgrid gap-0 overflow-hidden rounded-2xl border bg-surface text-ink",
-        featured ? "border-accent" : "border-line"
+        "row-span-6 grid grid-rows-subgrid gap-0 overflow-hidden rounded-2xl border bg-panel text-ink",
+        featured ? "border-accent" : "border-panel-line"
       )}
     >
       <div className="relative h-48 w-full">
         <Image src={service.photo} alt={service.name} fill sizes={sizes} className="object-cover" />
         {service.badge && (
-          <Badge variant={service.badge} className={cn("absolute left-4 top-4", service.badge === "new" && "bg-surface/90")}>
+          <Badge variant={service.badge} className={cn("absolute left-4 top-4", service.badge === "new" && "bg-zinc-950/80")}>
             {featured ? "Most popular" : "New"}
           </Badge>
         )}
@@ -45,7 +45,7 @@ export function ServiceCard({ service, sizes = "(min-width: 1024px) 25vw, (min-w
 
       <div className="px-6">
         {(service.protection || service.swirlRemoval) && (
-          <dl className="mt-5 grid grid-cols-2 gap-3 rounded-lg border border-line bg-page/60 p-3 text-sm">
+          <dl className="mt-5 grid grid-cols-2 gap-3 rounded-lg border border-panel-line bg-page/60 p-3 text-sm">
             <div>
               <dt className="text-muted">Protection</dt>
               <dd className="font-semibold">{service.protection}</dd>
@@ -59,7 +59,7 @@ export function ServiceCard({ service, sizes = "(min-width: 1024px) 25vw, (min-w
       </div>
 
       <div className="self-end px-6 pb-6 pt-6">
-        <div className="flex items-end justify-between gap-4 border-t border-line pt-5">
+        <div className="flex items-end justify-between gap-4 border-t border-panel-line pt-5">
           {price !== null && (
             <p>
               <span className="block text-eyebrow font-bold uppercase text-muted">Starting at</span>

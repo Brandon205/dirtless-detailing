@@ -37,7 +37,8 @@ export type ServicePageProps = {
     points: { icon: ReactNode; text: ReactNode }[];
     idealFor?: ReactNode;
     checklist?: string[];
-    note?: ReactNode;
+    /** A cross-sell under the section, such as pointing exterior customers to the interior detail. */
+    note?: { text: string; href: string; label: string };
   };
   process?: { title: string; steps: Step[]; upgrade?: Step & { href: string; label: string } };
   faq?: { title: string; lead?: string; items: FaqEntry[] };
@@ -71,7 +72,7 @@ export function ServicePage({ slug, schema, hero, options, about, process, faq, 
       {about && (
         <Section tone={next()}>
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className="overflow-hidden rounded-2xl border border-line">
+            <div className="overflow-hidden rounded-2xl border border-panel-line">
               {"before" in about.media ? (
                 <BeforeAfterSlider beforeImage={about.media.before} afterImage={about.media.after} aspectRatio="16/9" />
               ) : (
@@ -110,7 +111,14 @@ export function ServicePage({ slug, schema, hero, options, about, process, faq, 
               )}
             </div>
           </div>
-          {about.note && <p className="mx-auto mt-12 max-w-3xl text-center text-muted">{about.note}</p>}
+          {about.note && (
+            <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-panel-line bg-panel p-6 md:flex-row md:items-center md:justify-between md:px-8">
+              <p className="max-w-3xl text-lead text-zinc-300">{about.note.text}</p>
+              <Button variant="secondary" href={about.note.href} className="shrink-0">
+                {about.note.label}
+              </Button>
+            </div>
+          )}
         </Section>
       )}
 
@@ -119,7 +127,7 @@ export function ServicePage({ slug, schema, hero, options, about, process, faq, 
           <SectionHeader eyebrow="Process" title={process.title} lead="Every step we take, in order." />
           <ol className="grid gap-4 md:grid-cols-2">
             {process.steps.map((s, i) => (
-              <li key={s.title} className="flex gap-4 rounded-2xl border border-line bg-surface p-6">
+              <li key={s.title} className="flex gap-4 rounded-2xl border border-panel-line bg-panel p-6">
                 <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent font-extrabold text-on-accent">
                   {i + 1}
                 </span>

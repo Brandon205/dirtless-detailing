@@ -11,7 +11,7 @@ type Props = {
 /** The closing call to action: a surface card with a headline and the two standard buttons. */
 export function CtaBand({ title, lead, actions }: Props) {
   return (
-    <div className="flex flex-col gap-8 rounded-2xl border border-line bg-surface p-8 md:flex-row md:items-center md:justify-between md:p-12">
+    <div className="flex flex-col gap-8 rounded-2xl border border-panel-line bg-panel p-8 md:flex-row md:items-center md:justify-between md:p-12">
       <div className="max-w-2xl">
         <h2 className="text-title-sm font-bold text-ink md:text-title">{title}</h2>
         {lead && <p className="mt-3 text-lead text-muted">{lead}</p>}

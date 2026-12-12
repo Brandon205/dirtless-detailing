@@ -69,16 +69,11 @@ const page = {
       "Targeted Odor Elimination",
       "Embedded Dirt & Stain Removal"
     ],
-    note: (
-      <>
-        Want the exterior done as well? Feel free to book an interior and exterior detail, we will get your entire vehicle looking like new in just one day!
-        Check out our exterior decon wash{" "}
-        <a href="/services/exterior" className="font-semibold text-accent-hover hover:underline">
-          here
-        </a>
-        !
-      </>
-    )
+    note: {
+      text: "Want the exterior done too? Book an interior and exterior detail and we'll have your whole vehicle looking like new in one day.",
+      href: "/services/exterior",
+      label: "See the Exterior Decon Wash"
+    }
   },
   process: {
     title: "Our interior cleaning process",

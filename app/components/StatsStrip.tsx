@@ -13,7 +13,7 @@ export function StatsStrip() {
         {stats.map(({ value, label }) => (
           <div key={label} className="flex flex-col-reverse justify-end bg-surface px-6 py-7 lg:py-9">
             <dt className="mt-1 text-sm text-muted">{label}</dt>
-            <dd className="text-[2.5rem] font-extrabold leading-none text-ink">
+            <dd className="text-title font-extrabold leading-none text-ink">
               {value.endsWith("+") ? (
                 <>
                   {value.slice(0, -1)}

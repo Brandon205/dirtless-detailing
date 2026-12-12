@@ -134,7 +134,7 @@ export default function GiftCardForm({ catalog }: { catalog: Catalog }) {
           )}
         </div>
         <label className="flex min-h-11 cursor-pointer items-center gap-3 text-ink">
-          <input type="checkbox" checked={toMe} onChange={(e) => setToMe(e.target.checked)} className="size-5 accent-amber-500" />
+          <input type="checkbox" checked={toMe} onChange={(e) => setToMe(e.target.checked)} className="size-5 accent-accent" />
           Send it to me instead, so I can give it to them
         </label>
         <Field label="Message on the card (optional)">

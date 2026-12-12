@@ -13,10 +13,12 @@ type Props = {
   /** An optional photo card on the right, shown from xl up. */
   sideImage?: string;
   sideAlt?: string;
+  /** Replaces the default Book Online + Send an Inquiry buttons. Pass null for none. */
+  actions?: ReactNode;
 };
 
 /** The photo hero at the top of service, gallery and about pages, with the page's H1 and the standard buttons. */
-export function PageHero({ eyebrow, title, lead, image, alt = "", sideImage, sideAlt }: Props) {
+export function PageHero({ eyebrow, title, lead, image, alt = "", sideImage, sideAlt, actions }: Props) {
   return (
     <section className="relative isolate overflow-hidden bg-page">
       <Image src={image} alt={alt} fill priority sizes="100vw" quality={75} className="-z-20 object-cover" />
@@ -28,14 +30,20 @@ export function PageHero({ eyebrow, title, lead, image, alt = "", sideImage, sid
           <p className="text-eyebrow font-bold uppercase text-accent">{eyebrow}</p>
           <h1 className="mt-4 text-balance text-hero-sm font-extrabold text-white md:text-hero">{title}</h1>
           <p className="mt-6 text-lead text-zinc-200">{lead}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href="/booking" size="lg">
-              Book Online
-            </Button>
-            <Button href="/inquiry" variant="secondary" size="lg" className="bg-zinc-950/40">
-              Send an Inquiry
-            </Button>
-          </div>
+          {actions !== null && (
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              {actions ?? (
+                <>
+                  <Button href="/booking" size="lg">
+                    Book Online
+                  </Button>
+                  <Button href="/inquiry" variant="secondary" size="lg" className="bg-zinc-950/40">
+                    Send an Inquiry
+                  </Button>
+                </>
+              )}
+            </div>
+          )}
         </div>
         {sideImage && (
           <div className="relative hidden aspect-[4/3] w-[420px] overflow-hidden rounded-2xl border border-white/10 shadow-2xl xl:block">

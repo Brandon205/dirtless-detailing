@@ -32,7 +32,7 @@ const page = {
   },
   hero: {
     title: "Exterior Decon Wash",
-    lead: "The detailers car wash. We focus on the parts that get missed, removing contaminants, and protecting your paint.",
+    lead: "The detailer's car wash. We focus on the parts that get missed, removing contaminants and protecting your paint.",
     image: "/assets/images/exterior/corvetteWash.jpg",
     sideImage: "/assets/images/before&afters/rangeRoverRearBA.jpg"
   },
@@ -63,16 +63,11 @@ const page = {
       }
     ],
     idealFor: "Vehicles needing a deep season reset or a foundation professional cleaning.",
-    note: (
-      <>
-        Complete the detail! While your car is with us now is the best time to get that neglected interior back in shape! Check out our current offers and
-        pricing on our full interior detail{" "}
-        <a href="/services/interior" className="font-semibold text-accent-hover hover:underline">
-          here
-        </a>
-        !
-      </>
-    )
+    note: {
+      text: "Complete the detail. While your car is with us is the best time to get a neglected interior back in shape.",
+      href: "/services/interior",
+      label: "See the Full Interior Detail"
+    }
   },
   process: {
     title: "Our Exterior Decon Wash process",

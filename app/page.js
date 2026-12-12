@@ -57,7 +57,7 @@ const faqs = [
     answer: (
       <>
         Our full Ceramic Coating Maintenance Guide is on our{" "}
-        <Link href="/products?category=Ceramic Maintenance" className="font-semibold text-accent-hover hover:underline">
+        <Link href="/products?category=Ceramic Maintenance#ceramic-guide" className="font-semibold text-accent-hover hover:underline">
           Products page
         </Link>
         . It covers everything you need to know, including the products and techniques we recommend.
@@ -158,7 +158,7 @@ export default function Home() {
 
       <Section>
         <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-panel-line">
             <Image src={recreational.photo} alt="An RV after a wash by Dirt-Less Detailing" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
           </div>
           <div>
@@ -179,7 +179,7 @@ export default function Home() {
         <SectionHeader eyebrow="Reviews" title="What our customers say" />
         <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
           {reviews.map((r) => (
-            <figure key={r.name} className="flex min-w-[85%] snap-start flex-col justify-between gap-6 rounded-2xl border border-line bg-page p-6 md:min-w-0">
+            <figure key={r.name} className="flex min-w-[85%] snap-start flex-col justify-between gap-6 rounded-2xl border border-panel-line bg-panel p-6 md:min-w-0">
               <blockquote className="leading-relaxed text-zinc-300">
                 <p>
                   “{r.before} <strong className="font-semibold text-white">{r.highlight}</strong>

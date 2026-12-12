@@ -4,6 +4,7 @@
   /* Design tokens. Use these instead of raw colors. */
   --color-page: #09090b; /* zinc-950: page background */
   --color-surface: #18181b; /* zinc-900: cards, alternating sections */
+  --color-raised: #222226; /* between zinc-900 and zinc-800: cards sitting on a surface section */
   --color-line: #27272a; /* zinc-800: card borders, section hairlines */
   --color-line-strong: #3f3f46; /* zinc-700: inputs, secondary button outline */
   --color-muted: #a1a1aa; /* zinc-400: secondary copy */
@@ -35,10 +36,29 @@
   --text-lead--line-height: 1.6;
 }
 
+/* Card colors that follow the section they sit in: surface on the page color, raised on a surface
+   section. Use bg-panel and border-panel-line for cards; <Section tone="surface"> switches them. */
+@theme inline {
+  --color-panel: var(--panel-bg);
+  --color-panel-line: var(--panel-line);
+}
+
 @layer base {
+  :root {
+    --panel-bg: var(--color-surface);
+    --panel-line: var(--color-line);
+  }
+
+  /* Native form controls (checkboxes, selects, date pickers) render dark to match the site. Kept off the
+     root so embedded iframes (Maps, YouTube, Turnstile) don't get an opaque white backdrop. */
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+
   html {
-    /* zinc-800 behind /products, which doesn't set its own background yet. Switch to the page color when it's redone. */
-    background-color: var(--color-line);
+    background-color: var(--color-page);
   }
 
   /* Text without its own size class is a touch larger on desktop (17.6px). */

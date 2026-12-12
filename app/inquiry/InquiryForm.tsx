@@ -5,7 +5,7 @@ import { Check, Loader2 } from "lucide-react";
 import { cn } from "../../utils/cn";
 import { Turnstile } from "../components/Turnstile";
 import { submitInquiry } from "./actions";
-import { Button } from "../components/ui/Button";
+import { Button, buttonClasses } from "../components/ui/Button";
 
 const inputClass = "w-full rounded-md border border-line-strong bg-page px-3 py-3 text-lg text-ink outline-none focus:border-accent";
 
@@ -98,7 +98,7 @@ export default function InquiryForm({ services }: { services: string[] }) {
       <button
         type="submit"
         disabled={sending}
-        className="flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-4 text-xl font-bold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
+        className={buttonClasses({ size: "lg", className: "w-full disabled:opacity-60" })}
       >
         {sending && <Loader2 className="animate-spin" />}
         {sending ? "Sending…" : "Send"}

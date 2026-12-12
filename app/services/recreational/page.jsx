@@ -32,7 +32,7 @@ const page = {
   },
   hero: {
     title: "Boat, RV, Trailer & ORV Detailing",
-    lead: "Bring any of your recreational vehicles back to life with our detailing services for them.",
+    lead: "Bring your boat, RV, trailer or off-road vehicle back to life with a full interior and exterior detail.",
     image: "/assets/images/recreational/RVWash.jpg",
     sideImage: "/assets/images/recreational/sidexsideFoam.jpg"
   },

@@ -63,16 +63,11 @@ const page = {
       }
     ],
     idealFor: "Owners seeking a flawless, mirror-like finish and the highest level of scratch removal.",
-    note: (
-      <>
-        Complete the detail! While your car is with us now is the best time to get that interior you've been meaning to do back in shape! Check out our current
-        offers and pricing on our full interior detail{" "}
-        <a href="/services/interior" className="font-semibold text-accent-hover hover:underline">
-          here
-        </a>
-        !
-      </>
-    )
+    note: {
+      text: "Complete the detail. While your car is with us is the best time to get the interior you've been meaning to do back in shape.",
+      href: "/services/interior",
+      label: "See the Full Interior Detail"
+    }
   },
   process: {
     title: "Our Correct & Coat process",
@@ -122,7 +117,7 @@ const page = {
     lead: "Answers to the most common questions we get about ceramic coatings.",
     items: [
       {
-        question: "What is a Ceramic Coating and why should I get one?",
+        question: "What is a ceramic coating and why should I get one?",
         answer: (
           <div>
             <ul className="ml-5 list-disc space-y-1">
@@ -151,11 +146,11 @@ const page = {
         )
       },
       {
-        question: "How do I wash/maintain a Ceramic Coating?",
+        question: "How do I wash and maintain my ceramic coating?",
         answer: (
           <div>
             We have a full Ceramic Coating Maintenance Guide available on our{" "}
-            <a href="/products?category=Ceramic Maintenance" className="font-semibold text-accent-hover hover:underline">
+            <a href="/products?category=Ceramic Maintenance#ceramic-guide" className="font-semibold text-accent-hover hover:underline">
               Products page
             </a>
             , which includes everything you need to know about maintaining your ceramic coating, including recommended products and techniques!
@@ -167,7 +162,7 @@ const page = {
         answer: <p>Unfortunately no, but it does noticeably increase resistance against light scratches and swirl marks.</p>
       },
       {
-        question: "How long will my Ceramic Coating last?",
+        question: "How long will my ceramic coating last?",
         answer: (
           <p>
             Unlike waxes true ceramic coatings don't just wash off, however, over time your coating can get clogged with contaminants and gloss, slickness, and

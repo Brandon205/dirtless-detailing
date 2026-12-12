@@ -1,185 +1,160 @@
 "use client";
-import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import Image from "next/image";
+import { MonitorPlay, ShoppingCart, Star } from "lucide-react";
 import products from "../../../utils/products.js";
-import { ChevronDown, ShoppingCart, Star, Filter, MonitorPlay } from "lucide-react";
-import CategoryManager from "../components/CategoryManager";
+import { cn } from "../../../utils/cn";
+import { Badge } from "../../components/ui/Badge";
+import { Button } from "../../components/ui/Button";
+import { PageHero } from "../../components/ui/PageHero";
+import { Section } from "../../components/ui/Section";
+import CategoryManager from "./CategoryManager";
 
 // Categories - can easily be updated when needed
 const categories = ["All", "Ceramic Maintenance", "Equipment", "Exterior", "Interior", "Wheels", "Glass", "As Seen On Our Channel"];
 
-export default function ProductsPage() {
-  const [selectedCategory, setSelectedCategory] = useState("All");
+const sortOptions = [
+  { value: "featured", label: "Featured" },
+  { value: "priceAsc", label: "Price: low to high" },
+  { value: "priceDesc", label: "Price: high to low" }
+];
+
+type Product = {
+  name: string;
+  price: number;
+  category: string[];
+  rating: number | string;
+  description: string;
+  featured: boolean;
+  image: string;
+  link: string;
+  video?: string;
+};
+
+export default function ProductsPage({ initialCategory }: { initialCategory?: string }) {
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory && categories.includes(initialCategory) ? initialCategory : "All");
   const [sortOption, setSortOption] = useState("featured");
-  const [showFilters, setShowFilters] = useState(false);
 
-  const searchParams = useSearchParams();
-
-  const urlCategory = searchParams.get("category");
-
-  useEffect(() => {
-    if (urlCategory) {
-      setSelectedCategory(urlCategory);
-    }
-  }, [urlCategory]);
-
-  const filteredProducts = products.filter((product) => selectedCategory === "All" || product.category.includes(selectedCategory));
+  const filteredProducts = (products as Product[]).filter((product) => selectedCategory === "All" || product.category.includes(selectedCategory));
 
   const sortedProducts = [...filteredProducts].sort((a, b) => {
-    if (sortOption === "featured") {
-      return a.featured === b.featured ? 0 : a.featured ? -1 : 1;
-    } else if (sortOption === "priceAsc") {
-      return a.price - b.price;
-    } else if (sortOption === "priceDesc") {
-      return b.price - a.price;
-    }
+    if (sortOption === "featured") return a.featured === b.featured ? 0 : a.featured ? -1 : 1;
+    if (sortOption === "priceAsc") return a.price - b.price;
+    if (sortOption === "priceDesc") return b.price - a.price;
     return 0;
   });
 
   return (
-    <div className="min-h-screen bg-zinc-900 text-white">
-      {/* Hero section */}
-      <div className="relative h-96 bg-zinc-800 overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Image src="/assets/images/showcase/worktruckSunrise.jpg" alt="Auto detailing products" fill sizes="100vw" style={{ objectFit: "cover" }} className="opacity-40" />
-        </div>
-        <div className="relative flex flex-col items-center justify-center h-full px-4 text-center">
-          <span className="mb-3 rounded-full border border-amber-400/60 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300">Work in progress</span>
-          <h1 className="text-4xl font-bold mb-2">Professional Detailing Products</h1>
-          <p className="text-lg text-gray-300 max-w-2xl">
-            See some of the products and equipment we use, and what we recommend for you to keep your car as clean as the day you picked it up from us! This
-            list is a Work In Progress, check back for more products, tips, and guides!
-          </p>
-        </div>
-      </div>
+    <div className="bg-page text-ink">
+      <PageHero
+        eyebrow="Products"
+        title="Products we use and recommend"
+        lead="The products and equipment we use, and what we recommend to keep your car as clean as the day you picked it up. We're still adding to this list, so check back for more products, tips and guides."
+        image="/assets/images/showcase/worktruckSunrise.jpg"
+        alt="Our work truck at sunrise"
+        actions={null}
+      />
 
-      {/* Products section */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        {/* Category filter buttons */}
-        <div className="mb-8">
-          <h2 className="text-xl font-medium mb-4">Filter by Category</h2>
-          <div className="flex flex-wrap gap-2">
-            {categories.map((category, id) => (
-              <button
-                key={id}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-md transition ${
-                  selectedCategory === category ? "bg-accent text-black font-medium" : "bg-zinc-800 hover:bg-zinc-700"
-                }`}
-              >
-                {category}
-              </button>
+      <Section className="border-t-0">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
+            {categories.map((category) => {
+              const on = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setSelectedCategory(category)}
+                  className={cn(
+                    "min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                    on ? "border-accent bg-accent text-on-accent" : "border-line-strong text-zinc-200 hover:border-zinc-500 hover:text-ink"
+                  )}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+          <label className="flex items-center gap-3 text-sm text-muted">
+            Sort by
+            <select
+              value={sortOption}
+              onChange={(e) => setSortOption(e.target.value)}
+              className="min-h-11 rounded-lg border border-line-strong bg-page px-3 font-semibold text-ink outline-none focus:border-accent"
+            >
+              {sortOptions.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {sortedProducts.length > 0 ? (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {sortedProducts.map((product) => (
+              <ProductCard key={product.name} product={product} />
             ))}
           </div>
-        </div>
-
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Sidebar for sort options */}
-          <div className="lg:w-64 space-y-6">
-            {/* Mobile filter toggle */}
-            <div className="lg:hidden mb-6">
-              <button onClick={() => setShowFilters(!showFilters)} className="flex items-center space-x-2 bg-zinc-800 p-3 rounded-lg w-full">
-                <Filter size={20} />
-                <span>Sort Options</span>
-                <ChevronDown size={16} className={`ml-auto transform ${showFilters ? "rotate-180" : ""}`} />
-              </button>
-            </div>
-
-            <div className={`${showFilters ? "block" : "hidden"} lg:block bg-zinc-800 p-6 rounded-lg`}>
-              <h3 className="text-lg font-medium mb-4">Sort By</h3>
-              <div className="space-y-2">
-                {[
-                  { value: "featured", label: "Featured" },
-                  { value: "priceAsc", label: "Price: Low to High" },
-                  { value: "priceDesc", label: "Price: High to Low" }
-                ].map((option) => (
-                  <button
-                    key={option.value}
-                    onClick={() => setSortOption(option.value)}
-                    className={`block w-full text-left px-3 py-2 rounded-md transition ${
-                      sortOption === option.value ? "bg-accent text-black font-medium" : "hover:bg-zinc-700"
-                    }`}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+        ) : (
+          <div className="rounded-2xl border border-panel-line bg-panel p-8 text-center">
+            <p className="text-lg">No products in this category yet.</p>
+            <Button variant="link" className="mt-4" onClick={() => setSelectedCategory("All")}>
+              View all products
+            </Button>
           </div>
+        )}
+      </Section>
 
-          {/* Products grid */}
-          <div className="flex-1">
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {sortedProducts.map((product, id) => (
-                <div
-                  key={id}
-                  className="bg-zinc-800 rounded-lg overflow-hidden shadow-lg transition-transform hover:scale-[1.02] hover:shadow-xl flex flex-col h-full"
-                >
-                  <div className="h-48 bg-white relative">
-                    <Image src={product.image} alt={product.name} width={400} height={300} className="w-full h-full object-contain" />
-                    {product.featured && (
-                      <div className="absolute top-2 right-2 bg-[#fea41c] text-black px-2 py-1 rounded-md text-xs font-medium">Featured</div>
-                    )}
-                  </div>
-                  <div className="p-4 flex flex-col flex-grow">
-                    <div className="flex justify-between gap-4 mb-4">
-                      <div className="flex flex-col flex-wrap text-sm text-gray-300 gap-2 flex-grow min-w-0">
-                        <h3 className="text-lg font-medium break-words">{product.name}</h3>
-                        <div className="flex gap-1 flex-wrap">
-                          {product.category.map((cat, i) => (
-                            <span className="bg-gray-700 px-2 py-1 rounded text-xs" key={i}>
-                              {cat}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="flex flex-col gap-2 flex-shrink-0">
-                        <span className="font-semibold text-[#fea41c] text-right">${product.price}</span>
-                        <div className="flex items-center">
-                          <Star size={16} className="text-[#fea41c] mr-1" fill="#fea41c" />
-                          <span className="text-sm">{product.rating}</span>
-                        </div>
-                      </div>
-                    </div>
-                    <p className="text-gray-400 text-sm mb-4 flex-grow">{product.description}</p>
-                    <a
-                      href={product.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full mb-2 bg-[#fea41c] hover:bg-[#e89210] text-black font-medium py-2 rounded-md flex items-center justify-center gap-2 transition-colors"
-                    >
-                      <ShoppingCart size={18} />
-                      View on Amazon
-                    </a>
-                    {product.video && (
-                      <a
-                        href={product.video}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full bg-[#fea41c] hover:bg-[#e89210] text-black font-medium py-2 rounded-md flex items-center justify-center gap-2 transition-colors"
-                      >
-                        <MonitorPlay size={18} />
-                        View on YouTube
-                      </a>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {sortedProducts.length === 0 && (
-              <div className="bg-[#181b21] p-8 rounded-lg text-center">
-                <p className="text-lg">No products found matching your criteria.</p>
-                <button onClick={() => setSelectedCategory("All")} className="mt-4 text-[#fea41c] hover:underline">
-                  View all products
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
       <CategoryManager category={selectedCategory} />
     </div>
+  );
+}
+
+function ProductCard({ product }: { product: Product }) {
+  const onAmazon = /amzn\.to|amazon\./.test(product.link);
+  return (
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-panel-line bg-panel">
+      <div className="relative h-52 bg-white">
+        <Image src={product.image} alt={product.name} fill sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw" className="object-contain p-4" />
+        {product.featured && (
+          <Badge variant="featured" className="absolute left-3 top-3">
+            Featured
+          </Badge>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="text-lg font-bold leading-snug">{product.name}</h3>
+          <p className="shrink-0 text-lg font-extrabold">${product.price}</p>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {typeof product.rating === "number" && (
+            <span className="mr-1 flex items-center gap-1 text-sm font-semibold text-zinc-200">
+              <Star aria-hidden="true" size={15} className="fill-accent text-accent" />
+              {product.rating.toFixed(1)}
+            </span>
+          )}
+          {product.category.map((cat) => (
+            <Badge key={cat}>{cat}</Badge>
+          ))}
+        </div>
+        <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{product.description}</p>
+        <div className="mt-5 flex flex-col gap-3">
+          <Button href={product.link}>
+            <ShoppingCart aria-hidden="true" size={18} />
+            {onAmazon ? "View on Amazon" : "View product"}
+          </Button>
+          {product.video && (
+            <Button href={product.video} variant="secondary">
+              <MonitorPlay aria-hidden="true" size={18} />
+              Watch on YouTube
+            </Button>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }

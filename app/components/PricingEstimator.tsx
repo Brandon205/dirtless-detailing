@@ -97,7 +97,7 @@ export function PricingEstimator({ slug }: { slug: string }) {
                   key={s.id}
                   className={cn(
                     "relative flex cursor-pointer flex-col gap-1 rounded-xl border p-3.5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent",
-                    on ? "border-2 border-accent bg-accent/[0.08] p-[13px]" : "border-line-strong hover:border-zinc-500"
+                    on ? "border-2 border-accent bg-accent/[0.08] p-[13px]" : "border-panel-line bg-panel hover:border-zinc-500"
                   )}
                 >
                   <input type="radio" name={`size-${slug}`} value={s.id} checked={on} onChange={() => pickSize(s)} className="sr-only" />
@@ -129,7 +129,7 @@ export function PricingEstimator({ slug }: { slug: string }) {
                     key={a.id}
                     className={cn(
                       "flex cursor-pointer items-start gap-4 rounded-xl border p-4 transition-colors",
-                      on ? "border-accent bg-accent/[0.06]" : "border-line-strong hover:border-zinc-500"
+                      on ? "border-accent bg-accent/[0.06]" : "border-panel-line bg-panel hover:border-zinc-500"
                     )}
                   >
                     <input type="checkbox" checked={on} onChange={() => toggle(a.id)} className="mt-1 size-5 shrink-0 accent-accent" />
@@ -146,7 +146,7 @@ export function PricingEstimator({ slug }: { slug: string }) {
         )}
       </div>
 
-      <aside className="overflow-hidden rounded-2xl border border-line bg-surface lg:sticky lg:top-6" aria-label="Your estimate">
+      <aside className="overflow-hidden rounded-2xl border border-panel-line bg-panel lg:sticky lg:top-6" aria-label="Your estimate">
         <div className="relative aspect-[16/10] bg-page">
           <Image src={size.image} alt={`Example ${size.name.toLowerCase()}`} fill sizes="(min-width: 1024px) 340px, 100vw" className="object-cover" />
         </div>
@@ -161,7 +161,7 @@ export function PricingEstimator({ slug }: { slug: string }) {
           </p>
           {hasHourly && <p className="mt-1 text-sm text-muted">+ hourly add-ons, quoted at drop-off</p>}
 
-          <ul className="mt-5 space-y-2 border-t border-line pt-5 text-sm">
+          <ul className="mt-5 space-y-2 border-t border-panel-line pt-5 text-sm">
             <li className="flex justify-between gap-4">
               <span className="text-zinc-300">
                 {service.name} · {size.name}

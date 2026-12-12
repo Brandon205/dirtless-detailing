@@ -13,6 +13,7 @@ export const metadata: Metadata = { title: "Style guide", robots: { index: false
 const tokens = [
   ["page", "bg-page", "#09090b"],
   ["surface", "bg-surface", "#18181b"],
+  ["raised", "bg-raised", "#222226"],
   ["line", "bg-line", "#27272a"],
   ["line-strong", "bg-line-strong", "#3f3f46"],
   ["muted", "bg-muted", "#a1a1aa"],

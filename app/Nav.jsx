@@ -12,8 +12,8 @@ const navItems = (category) => servicesIn(category).map((s) => ({ name: s.name, 
 
 const menus = {
   services: [
-    { title: "Interior detailing", items: navItems("interior") },
-    { title: "Exterior services", items: navItems("exterior") },
+    { title: "Interior", items: navItems("interior") },
+    { title: "Exterior", items: navItems("exterior") },
     { title: "Recreational", items: navItems("recreational") }
   ],
   galleries: [

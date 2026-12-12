@@ -5,6 +5,7 @@ import { CalendarDays, Car, Check, ChevronLeft, ChevronRight, Loader2, MapPin, S
 import type { AddressSuggestion, Catalog, DaySlots, Service } from "../../utils/crm";
 import { cn } from "../../utils/cn";
 import { Turnstile } from "../components/Turnstile";
+import { buttonClasses } from "../components/ui/Button";
 import { getAvailability, releaseBooking, submitBooking, suggestAddresses } from "./actions";
 import type { Preselect } from "./preselect";
 
@@ -376,7 +377,7 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
           type="button"
           onClick={submit}
           disabled={sending}
-          className="flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-4 text-xl font-bold text-on-accent transition-colors hover:bg-accent-hover disabled:opacity-60"
+          className={buttonClasses({ size: "lg", className: "w-full disabled:opacity-60" })}
         >
           {sending && <Loader2 className="animate-spin" />}
           {sending ? "Saving your booking…" : "Continue to deposit"}

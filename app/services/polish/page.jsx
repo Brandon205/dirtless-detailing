@@ -64,15 +64,11 @@ const page = {
       }
     ],
     idealFor: 'Daily drivers with light swirl marks or paint that has lost its original depth and "glow."',
-    note: (
-      <>
-        Now's the perfect time to book an interior cleaning as well. Check out our current offers and pricing on our full interior detail{" "}
-        <a href="/services/interior" className="font-semibold text-accent-hover hover:underline">
-          here
-        </a>
-        !
-      </>
-    )
+    note: {
+      text: "Complete the detail. While your car is with us is the perfect time to get the interior cleaned as well.",
+      href: "/services/interior",
+      label: "See the Full Interior Detail"
+    }
   },
   process: {
     title: "Our Polish & Coat process",
@@ -128,11 +124,11 @@ const page = {
     title: "Polish & Coat FAQs",
     items: [
       {
-        question: "How do I maintain my Ceramic Coating?",
+        question: "How do I wash and maintain my ceramic coating?",
         answer: (
           <div>
             We have a full Ceramic Coating Maintenance Guide available on our{" "}
-            <a href="/products?category=Ceramic Maintenance" className="font-semibold text-accent-hover hover:underline">
+            <a href="/products?category=Ceramic Maintenance#ceramic-guide" className="font-semibold text-accent-hover hover:underline">
               Products page
             </a>
             , which includes everything you need to know about maintaining your ceramic coating, including recommended products and techniques!
@@ -140,7 +136,7 @@ const page = {
         )
       },
       {
-        question: "What is a Ceramic Coating and why should I get one?",
+        question: "What is a ceramic coating and why should I get one?",
         answer: (
           <div>
             <ul className="ml-5 list-disc space-y-1">
@@ -169,23 +165,11 @@ const page = {
         )
       },
       {
-        question: "How do I wash/maintain a Ceramic Coating?",
-        answer: (
-          <div>
-            We have a full Ceramic Coating Maintenance Guide available at the bottom of our{" "}
-            <a href="/products?category=Ceramic Maintenance" className="font-semibold text-accent-hover hover:underline">
-              Ceramic Products Page
-            </a>
-            , which includes everything you need to know about maintaining your ceramic coating, including recommended products and techniques!
-          </div>
-        )
-      },
-      {
         question: "Does a ceramic coating make my vehicle scratch proof?",
         answer: <p>Unfortunately no, but it does noticeably increase resistance against light scratches and swirl marks.</p>
       },
       {
-        question: "How long will my Ceramic Coating last?",
+        question: "How long will my ceramic coating last?",
         answer: (
           <p>
             Unlike waxes true ceramic coatings don't just wash off, however, over time your coating can get clogged with contaminants and gloss, slickness, and

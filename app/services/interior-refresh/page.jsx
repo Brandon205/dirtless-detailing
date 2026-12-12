@@ -63,15 +63,11 @@ const page = {
       }
     ],
     checklist: ["Perfect for Maintenance", "Time-Efficient", "Cost-Effective", "Maintains Fresh Appearance", "Protects Interior Surfaces"],
-    note: (
-      <>
-        Need something more intensive? If your interior needs deep cleaning, stain extraction, or heavy pet hair removal, check out our Full Interior Service{" "}
-        <a href="/services/interior" className="font-semibold text-accent-hover hover:underline">
-          here
-        </a>
-        !
-      </>
-    )
+    note: {
+      text: "Need something more intensive? For deep cleaning, stain extraction or heavy pet hair, our Full Interior Detail is the better fit.",
+      href: "/services/interior",
+      label: "See the Full Interior Detail"
+    }
   },
   process: {
     title: "Our Interior Refresh process",

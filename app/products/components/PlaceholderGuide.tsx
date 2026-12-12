@@ -1,11 +1,15 @@
+import { Section } from "../../components/ui/Section";
+
 export default function PlaceholderGuide({ categoryName }: { categoryName: string }) {
-  // If the category is "All", usually we don't show a guide, so return null
+  // "All" doesn't get a guide.
   if (categoryName === "All") return null;
 
   return (
-    <div className="mt-16 bg-zinc-800 rounded-lg p-8 mb-8 text-center opacity-70">
-      <h3 className="text-2xl font-bold text-white mb-2">{categoryName} Guide</h3>
-      <p className="text-gray-400">Detailed tips and guides for {categoryName} are coming soon!</p>
-    </div>
+    <Section tone="surface">
+      <div className="rounded-2xl border border-dashed border-panel-line p-8 text-center">
+        <h2 className="text-card font-bold">{categoryName} guide</h2>
+        <p className="mt-2 text-muted">Tips and guides for {categoryName.toLowerCase()} are coming soon.</p>
+      </div>
+    </Section>
   );
 }

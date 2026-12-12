@@ -27,8 +27,8 @@ export default async function GiftCardsPage() {
       {catalog ? (
         <GiftCardForm catalog={catalog} />
       ) : (
-        <p className="rounded-xl border border-line bg-surface p-6 text-lg text-ink">
-          Online gift cards are down for a moment. Please <CallLink className="text-accent underline">call or text (253) 252-9758</CallLink> and we&apos;ll set one up.
+        <p className="rounded-2xl border border-line bg-surface p-6 text-center text-lg text-ink">
+          Online gift cards are down for a moment. Please <CallLink className="font-semibold text-accent-hover hover:underline">call or text (253) 252-9758</CallLink> and we&apos;ll set one up.
         </p>
       )}
     </Section>
