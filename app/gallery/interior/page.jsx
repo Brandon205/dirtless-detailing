@@ -21,7 +21,6 @@ const baImages = [
   { src: "/assets/images/before&afters/trunkBA.jpg" },
   { src: "/assets/images/before&afters/dogHairBA.jpg" },
   { src: "/assets/images/before&afters/seatsBA.jpg" },
-  { src: "/assets/images/before&afters/badInteriorBA.png" }
 ];
 
 const images = [
