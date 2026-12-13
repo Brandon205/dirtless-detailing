@@ -47,7 +47,7 @@ export default function ImageGallery({ images, altLabel = "Gallery", className }
               src={image.src}
               alt={altFor(image, index)}
               fill
-              quality={80}
+              quality={65}
               className="object-cover transition-transform duration-300 group-hover:scale-105"
               sizes="(min-width: 1536px) 384px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
             />

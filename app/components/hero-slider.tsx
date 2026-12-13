@@ -96,7 +96,8 @@ export const HeroSlider = ({
       {children}
       {overlay && <div className={cn("absolute inset-0 bg-black/60 z-40", overlayClassName)} />}
 
-      <AnimatePresence>
+      {/* initial={false}: the first photo is server-rendered visible instead of waiting for JavaScript to animate it in. */}
+      <AnimatePresence initial={false}>
         <motion.div
           key={currentIndex}
           initial="initial"
@@ -110,8 +111,9 @@ export const HeroSlider = ({
             alt={`Vehicle detailed by Dirt-Less Detailing, photo ${currentIndex + 1}`}
             fill
             priority={currentIndex === 0}
+            fetchPriority={currentIndex === 0 ? "high" : "auto"}
             sizes="100vw"
-            quality={75}
+            quality={50}
             className="object-cover object-center"
           />
         </motion.div>

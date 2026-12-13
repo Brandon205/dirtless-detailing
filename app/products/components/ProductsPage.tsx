@@ -56,6 +56,7 @@ export default function ProductsPage({ initialCategory }: { initialCategory?: st
       />
 
       <Section className="border-t-0">
+        <h2 className="sr-only">Products</h2>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
             {categories.map((category) => {

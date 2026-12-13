@@ -22,7 +22,7 @@ export function ServiceCard({ service, sizes = "(min-width: 1024px) 25vw, (min-w
       )}
     >
       <div className="relative h-48 w-full">
-        <Image src={service.photo} alt={service.name} fill sizes={sizes} className="object-cover" />
+        <Image src={service.photo} alt={service.name} fill sizes={sizes} quality={65} className="object-cover" />
         {service.badge && (
           <Badge variant={service.badge} className={cn("absolute left-4 top-4", service.badge === "new" && "bg-zinc-950/80")}>
             {featured ? "Most popular" : "New"}

@@ -6,7 +6,7 @@ export function OptionCard({ title, subtitle, image, alt, price, priceNote, chil
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-panel-line bg-panel">
       <div className="relative aspect-[16/10]">
-        <Image src={image} alt={alt} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+        <Image src={image} alt={alt} fill sizes="(min-width: 1024px) 33vw, 100vw" quality={65} className="object-cover" />
       </div>
       <div className="flex flex-1 flex-col p-6">
         {subtitle && <p className="text-eyebrow font-bold uppercase text-accent">{subtitle}</p>}

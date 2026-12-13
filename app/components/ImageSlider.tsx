@@ -59,7 +59,7 @@ const BeforeAfterSlider = ({ beforeImage, afterImage, aspectRatio = "16/9" }) =>
     >
       {/* Before Image (Bottom Layer) */}
       <div className="absolute inset-0">
-        <Image src={beforeImage} alt="Before" draggable={false} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" priority />
+        <Image src={beforeImage} alt="Before" draggable={false} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" quality={65} />
       </div>
 
       {/* After Image (Top Layer with Clip Path) */}
@@ -69,7 +69,7 @@ const BeforeAfterSlider = ({ beforeImage, afterImage, aspectRatio = "16/9" }) =>
           clipPath: `polygon(${sliderPosition}% 0, 100% 0, 100% 100%, ${sliderPosition}% 100%)`
         }}
       >
-        <Image src={afterImage} alt="After" draggable={false} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" priority />
+        <Image src={afterImage} alt="After" draggable={false} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" quality={65} />
       </div>
 
       {/* Slider Line */}

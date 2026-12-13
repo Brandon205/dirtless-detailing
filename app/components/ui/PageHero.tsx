@@ -27,7 +27,8 @@ type Props = {
 export function PageHero({ eyebrow, title, lead, image, alt = "", sideImage, sideAlt, actions }: Props) {
   return (
     <section className="relative isolate overflow-hidden bg-page">
-      <Image src={image} alt={alt} fill priority sizes="100vw" quality={75} className="-z-20 object-cover" />
+      {/* quality 50: the photo sits under a dark tint, so heavier compression doesn't show. */}
+      <Image src={image} alt={alt} fill priority fetchPriority="high" sizes="100vw" quality={50} className="-z-20 object-cover" />
       <div className={`absolute inset-0 -z-10 ${heroScrimClass}`} />
       <div
         className={`${containerClass} grid items-center gap-10 pb-16 pt-32 lg:grid-cols-[1fr_auto] lg:pb-20 lg:pt-36 ${sideImage ? "lg:min-h-[600px]" : ""}`}
