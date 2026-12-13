@@ -6,6 +6,7 @@ import { StatsStrip } from "./components/StatsStrip";
 import { VideoEmbed } from "./components/VideoEmbed";
 import { Badge } from "./components/ui/Badge";
 import { Button } from "./components/ui/Button";
+import { CardRail } from "./components/ui/CardRail";
 import { CtaBand } from "./components/ui/CtaBand";
 import { Faq } from "./components/ui/Faq";
 import { heroScrimClass } from "./components/ui/PageHero";
@@ -137,11 +138,11 @@ export default function Home() {
           title="Premium interior services"
           lead="Transform your vehicle's interior, from a quick refresh to a full restoration."
         />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <CardRail label="interior services" rows={6} gridClassName="md:grid-cols-2 lg:grid-cols-3">
           {servicesIn("interior").map((s) => (
-            <ServiceCard key={s.slug} service={s} sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" />
+            <ServiceCard key={s.slug} service={s} sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 82vw" />
           ))}
-        </div>
+        </CardRail>
       </Section>
 
       <Section tone="surface">
@@ -150,11 +151,11 @@ export default function Home() {
           title="Exterior services"
           lead="From a deep decon wash to full paint correction and a ceramic coating. Listed from lowest to highest price."
         />
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <CardRail label="exterior services" rows={6} gridClassName="md:grid-cols-2 xl:grid-cols-4">
           {servicesIn("exterior").map((s) => (
-            <ServiceCard key={s.slug} service={s} sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw" />
+            <ServiceCard key={s.slug} service={s} sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 82vw" />
           ))}
-        </div>
+        </CardRail>
       </Section>
 
       <Section>
@@ -178,9 +179,9 @@ export default function Home() {
 
       <Section tone="surface">
         <SectionHeader eyebrow="Reviews" title="What our customers say" />
-        <div className="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
+        <CardRail label="reviews" gridClassName="md:grid-cols-3">
           {reviews.map((r) => (
-            <figure key={r.name} className="flex min-w-[85%] snap-start flex-col justify-between gap-6 rounded-2xl border border-panel-line bg-panel p-6 md:min-w-0">
+            <figure key={r.name} className="flex flex-col justify-between gap-6 rounded-2xl border border-panel-line bg-panel p-6">
               <blockquote className="leading-relaxed text-zinc-300">
                 <p>
                   “{r.before} <strong className="font-semibold text-white">{r.highlight}</strong>
@@ -193,7 +194,7 @@ export default function Home() {
               </figcaption>
             </figure>
           ))}
-        </div>
+        </CardRail>
         <p className="mt-8 text-muted">
           Read all of our reviews on{" "}
           <a href={GOOGLE_REVIEWS} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent-hover hover:underline">
