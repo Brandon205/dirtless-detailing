@@ -1,13 +1,9 @@
 import "./globals.css";
-import { PHProvider } from "./providers";
 import Nav from "./Nav";
 import Footer from "./Footer";
 import CookieBanner from "./components/CookieBanner";
-import PostHogPageView from "./PostHogPageView";
-import { Suspense } from "react";
-import { GoogleTagManager, GoogleAnalytics } from "@next/third-parties/google";
 import { Montserrat } from "next/font/google";
-import { MetaPixel } from "./components/MetaPixel";
+import { Analytics } from "./components/Analytics";
 import { CallTracking } from "./components/CallTracking";
 
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat" });
@@ -52,23 +48,16 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={montserrat.variable}>
-      <GoogleTagManager gtmId="GTM-5L5ZZN88" />
-      <GoogleAnalytics gaId="AW-11020140573" />
-      <PHProvider>
-        <Suspense>
-          <PostHogPageView />
-        </Suspense>
-        <body>
-          <Suspense>
-            <MetaPixel />
-          </Suspense>
-          <CallTracking />
-          <Nav />
-          {children}
-          <Footer />
-          <CookieBanner />
-        </body>
-      </PHProvider>
+      <body>
+        {/* Google Tag Manager and Google Ads only load after the visitor accepts the cookie banner.
+            The Meta Pixel is disconnected for now; see Analytics.tsx to reconnect it. */}
+        <Analytics />
+        <CallTracking />
+        <Nav />
+        {children}
+        <Footer />
+        <CookieBanner />
+      </body>
     </html>
   );
 }

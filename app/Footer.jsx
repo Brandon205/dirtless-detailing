@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CallLink, REAL_PHONE_DISPLAY } from "./components/CallTracking";
+import { CookieSettingsButton } from "./components/CookieBanner";
 import { containerClass } from "./components/ui/Section";
 import { servicesIn } from "../utils/services";
 
@@ -101,6 +102,9 @@ export default function Footer() {
               <Link href="/privacy" className={link}>
                 Privacy
               </Link>
+            </li>
+            <li>
+              <CookieSettingsButton className={link} />
             </li>
             <li>
               <Link href="/products" className={link}>

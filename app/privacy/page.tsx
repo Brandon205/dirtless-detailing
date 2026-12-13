@@ -1,9 +1,12 @@
 import { Metadata } from "next";
-import { CallLink } from "../components/CallTracking";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { CallLink, REAL_PHONE_DISPLAY } from "../components/CallTracking";
+import { CookieSettingsButton } from "../components/CookieBanner";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Our privacy policy and how we protect your personal information.",
+  description: "What information Dirt-Less Detailing collects, why, who it's shared with, and the choices you have.",
   alternates: { canonical: "https://www.dirtlessdetailing.com/privacy" },
   robots: {
     index: false,
@@ -11,286 +14,192 @@ export const metadata: Metadata = {
   }
 };
 
+const textLink = "font-semibold text-accent-hover hover:underline";
+
+function Block({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="mb-10 scroll-mt-28">
+      <h2 className="mb-4 text-2xl font-bold text-ink">{title}</h2>
+      <div className="space-y-4 leading-relaxed text-zinc-300">{children}</div>
+    </section>
+  );
+}
+
+function List({ children }: { children: ReactNode }) {
+  return <ul className="list-disc space-y-2 pl-6">{children}</ul>;
+}
+
 export default function PrivacyPolicy() {
   return (
     <div className="bg-page pb-20 pt-32 text-ink md:pt-40">
       <div className="mx-auto w-full max-w-3xl px-6">
-        {/* Header */}
-        <div className="mb-8">
+        <div className="mb-10">
           <h1 className="mb-4 text-balance text-title-sm font-extrabold md:text-title">Privacy Policy</h1>
-          <div className="space-y-1 text-sm text-muted">
-            <p>
-              <strong>Effective Date:</strong> 1st January 2025
-            </p>
-            <p>
-              <strong>Last Updated:</strong> 30th July 2025
-            </p>
+          <p className="text-sm text-muted">
+            <strong>Last updated:</strong> December 12, 2026
+          </p>
+        </div>
+
+        <Block title="The short version">
+          <p>
+            Dirt-Less Detailing is a local auto detailing shop in Buckley, WA. We collect the information you give us so we can quote, book and do the work on
+            your vehicle. We don&apos;t sell your information. Google&apos;s advertising cookies only load if you say yes on our cookie banner.
+          </p>
+        </Block>
+
+        <Block title="What we collect">
+          <p>
+            <strong className="text-ink">Information you give us.</strong> When you book, send a question, buy a gift card or contact us, we collect what you
+            enter, such as:
+          </p>
+          <List>
+            <li>Your name, phone number and email address</li>
+            <li>Your vehicle (type, make and model, size or length) and the services you&apos;re interested in</li>
+            <li>The service address, if you book a mobile detail</li>
+            <li>Your message, and the date and time you book</li>
+            <li>For gift cards, the recipient&apos;s name and any note you add</li>
+          </List>
+          <p>
+            <strong className="text-ink">Payments.</strong> Deposits and gift cards are paid through Stripe. Your card details go straight to Stripe and never
+            reach us.
+          </p>
+          <p>
+            <strong className="text-ink">Information collected automatically.</strong> Like any website, our hosting provider receives basic technical
+            information when you visit, such as your IP address, browser type and the pages you request. It&apos;s used to run and secure the site. If you
+            accept cookies, Google also collects information about your visit (see{" "}
+            <a href="#cookies" className={textLink}>
+              Cookies and advertising
+            </a>
+            ).
+          </p>
+        </Block>
+
+        <Block title="How we use it">
+          <List>
+            <li>To give you quotes, schedule appointments and do the work</li>
+            <li>To confirm, remind you about or change your appointment by phone, text or email</li>
+            <li>To answer your questions</li>
+            <li>To process deposits, refunds and gift cards</li>
+            <li>To keep our forms free of spam</li>
+            <li>To see which of our ads bring people to the site, if you accept cookies</li>
+            <li>To meet our legal and tax obligations</li>
+          </List>
+          <p>We don&apos;t sign you up for a newsletter or send marketing emails.</p>
+        </Block>
+
+        <Block title="Who we share it with">
+          <p>We share information only with the services that help us run the business:</p>
+          <List>
+            <li>
+              <strong className="text-ink">Our booking and customer system</strong>, which stores your bookings, messages and service history
+            </li>
+            <li>
+              <strong className="text-ink">Stripe</strong>, which processes deposits and gift card payments
+            </li>
+            <li>
+              <strong className="text-ink">Cloudflare Turnstile</strong>, which checks that form submissions come from a person and not a bot
+            </li>
+            <li>
+              <strong className="text-ink">Vercel</strong>, which hosts this website
+            </li>
+            <li>
+              <strong className="text-ink">Google</strong>, for advertising measurement, only if you accept cookies
+            </li>
+          </List>
+          <p>
+            Some pages show embedded content from other companies: a Google map on our contact page and YouTube videos (in YouTube&apos;s privacy-enhanced
+            mode). Those companies may receive information about your visit when the embed loads, under their own privacy policies.
+          </p>
+          <p>
+            We may also disclose information if the law requires it, to protect our rights or safety, or to a new owner if the business is ever sold.
+          </p>
+        </Block>
+
+        <Block id="cookies" title="Cookies and advertising">
+          <p>
+            We use Google Tag Manager and Google Ads to see which of our ads lead to visits, calls and bookings. These set cookies and send Google information
+            about your visit, such as the pages you view and the ad you came from.
+          </p>
+          <p>
+            <strong className="text-ink">None of this loads unless you click Accept on our cookie banner.</strong> If you decline, or ignore the banner, no
+            advertising cookies are set. We store your choice in your browser so we don&apos;t ask on every page.
+          </p>
+          <p>
+            You can change your mind at any time:{" "}
+            <CookieSettingsButton className={textLink} /> opens the banner again. Clearing your browser&apos;s data for our site resets it too. Google explains
+            how it uses this information at{" "}
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className={textLink}>
+              policies.google.com
+            </a>
+            , and you can manage ad personalization at{" "}
+            <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className={textLink}>
+              adssettings.google.com
+            </a>
+            .
+          </p>
+          <p>Our site doesn&apos;t use any other analytics or tracking tools.</p>
+        </Block>
+
+        <Block title="How long we keep it">
+          <p>
+            We keep booking and customer records while you&apos;re a customer and for as long as we need them for warranty, tax and legal purposes. Messages
+            from people who don&apos;t book are deleted when they&apos;re no longer needed. You can ask us to delete your information at any time.
+          </p>
+        </Block>
+
+        <Block title="Your choices">
+          <p>You can ask us to:</p>
+          <List>
+            <li>Tell you what information we have about you</li>
+            <li>Correct anything that&apos;s wrong</li>
+            <li>Delete your information, unless we have to keep it by law</li>
+            <li>Stop texting or emailing you</li>
+          </List>
+          <p>Contact us using the details below and we&apos;ll take care of it.</p>
+        </Block>
+
+        <Block title="Security">
+          <p>
+            Our site uses HTTPS, and your information is stored with providers that protect it. No system is perfectly secure, but we limit who can see your
+            information and only keep what we need.
+          </p>
+        </Block>
+
+        <Block title="Children">
+          <p>Our site and services are for adults. We don&apos;t knowingly collect information from children under 13.</p>
+        </Block>
+
+        <Block title="Changes to this policy">
+          <p>If we change how we handle your information, we&apos;ll update this page and the date at the top.</p>
+        </Block>
+
+        <Block title="Contact us">
+          <p>Questions about this policy or your information? Get in touch:</p>
+          <div className="rounded-2xl border border-line bg-surface p-6">
+            <div className="space-y-2">
+              <p>
+                <strong className="text-ink">Dirt-Less Detailing</strong>
+              </p>
+              <p>
+                Email:{" "}
+                <a href="mailto:brenden@dirtlessdetailing.com" className={`${textLink} break-all`}>
+                  brenden@dirtlessdetailing.com
+                </a>
+              </p>
+              <p>
+                Phone: <CallLink className={textLink}>{REAL_PHONE_DISPLAY}</CallLink>
+              </p>
+              <p>Address: Buckley Business Park, 28120 WA-410, Unit C6, Buckley, WA 98321</p>
+            </div>
           </div>
-        </div>
-
-        {/* Content */}
-        <div>
-          {/* Introduction */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">Introduction</h2>
-            <p className="text-zinc-300 leading-relaxed">
-              Dirt-Less Detailing is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your
-              information when you visit our website or use our car detailing services.
-            </p>
-          </section>
-
-          {/* Information We Collect */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">Information We Collect</h2>
-
-            <div className="mb-6">
-              <h3 className="mb-3 text-xl font-semibold text-ink">Personal Information</h3>
-              <p className="text-zinc-300 mb-3">We may collect the following personal information when you:</p>
-              <ul className="list-disc pl-6 text-zinc-300 space-y-1 mb-4">
-                <li>Request a quote or book our services</li>
-                <li>Contact us through our website or phone</li>
-                <li>Subscribe to our newsletter or marketing communications</li>
-              </ul>
-              <p className="text-zinc-300 mb-3">This information may include:</p>
-              <ul className="list-disc pl-6 text-zinc-300 space-y-1">
-                <li>Name and contact information (email address, phone number, mailing address)</li>
-                <li>Payment information (processed securely through third-party payment processors)</li>
-                <li>Communication preferences and service history</li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="mb-3 text-xl font-semibold text-ink">Automatically Collected Information</h3>
-              <p className="text-zinc-300 mb-3">We may automatically collect certain information about your device and usage of our website, including:</p>
-              <ul className="list-disc pl-6 text-zinc-300 space-y-1">
-                <li>IP address and browser type</li>
-                <li>Pages visited and time spent on our site</li>
-                <li>Referring website information</li>
-                <li>Device and browser settings</li>
-              </ul>
-            </div>
-          </section>
-
-          {/* How We Use Your Information */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">How We Use Your Information</h2>
-            <p className="text-zinc-300 mb-3">We use your information to:</p>
-            <ul className="list-disc pl-6 text-zinc-300 space-y-1">
-              <li>Provide and improve our car detailing services</li>
-              <li>Process bookings and communicate about appointments</li>
-              <li>Send service reminders and follow-up communications</li>
-              <li>Respond to your inquiries and provide customer support</li>
-              <li>Send marketing communications (with your consent)</li>
-              <li>Analyze website usage and improve our online experience</li>
-              <li>Comply with legal obligations</li>
-            </ul>
-          </section>
-
-          {/* Information Sharing */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">Information Sharing and Disclosure</h2>
-
-            <div className="mb-6">
-              <h3 className="mb-3 text-xl font-semibold text-ink">Third-Party Service Providers</h3>
-              <p className="text-zinc-300 mb-3">We share your information with trusted third-party service providers who assist us in:</p>
-              <ul className="list-disc pl-6 text-zinc-300 space-y-1 mb-4">
-                <li>
-                  <strong>Payment processing</strong> (credit card processors, payment gateways)
-                </li>
-                <li>
-                  <strong>Communication services</strong> (email providers, SMS services)
-                </li>
-                <li>
-                  <strong>Website analytics</strong> (Google Analytics and similar services)
-                </li>
-                <li>
-                  <strong>Advertising and marketing measurement</strong> (Google Ads, Facebook Ads, and other advertising platforms)
-                </li>
-              </ul>
-
-              <div className="rounded-r-xl border-l-4 border-accent bg-surface p-4">
-                <p className="mb-2 font-semibold text-ink">Important Notice About Advertising:</p>
-                <p className="text-sm text-zinc-300">
-                  We share customer information with third parties, including Google, Facebook, and other advertising platforms, to perform ad measurement
-                  services on our behalf. This helps us understand the effectiveness of our advertising and improve our marketing efforts.
-                </p>
-              </div>
-            </div>
-
-            <div className="mb-4">
-              <h3 className="mb-3 text-xl font-semibold text-ink">Legal Requirements</h3>
-              <p className="text-zinc-300">
-                We may disclose your information if required by law, court order, or government regulation, or to protect our rights, property, or safety.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="mb-3 text-xl font-semibold text-ink">Business Transfers</h3>
-              <p className="text-zinc-300">
-                In the event of a merger, acquisition, or sale of our business, your information may be transferred to the new owner.
-              </p>
-            </div>
-          </section>
-
-          {/* Consent and Rights */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">Your Consent and Rights</h2>
-
-            <div className="mb-6">
-              <h3 className="mb-3 text-xl font-semibold text-ink">Consent for Information Sharing</h3>
-              <p className="text-zinc-300">
-                By using our services, you consent to our sharing of your information with third-party service providers for the purposes described in this
-                policy, including advertising measurement services, where legally permissible.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="mb-3 text-xl font-semibold text-ink">Your Rights</h3>
-              <p className="text-zinc-300 mb-3">Depending on your location, you may have the right to:</p>
-              <ul className="list-disc pl-6 text-zinc-300 space-y-1 mb-4">
-                <li>Access the personal information we hold about you</li>
-                <li>Request correction of inaccurate information</li>
-                <li>Request deletion of your information</li>
-                <li>Object to or restrict processing of your information</li>
-                <li>Withdraw consent for marketing communications</li>
-                <li>Request data portability</li>
-              </ul>
-              <p className="text-zinc-300">To exercise these rights, please contact us using the information provided below.</p>
-            </div>
-          </section>
-
-          {/* Data Security */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">Data Security</h2>
-            <p className="text-zinc-300">
-              We implement appropriate technical and organizational security measures to protect your information against unauthorized access, alteration,
-              disclosure, or destruction. However, no internet transmission is completely secure, and we cannot guarantee absolute security.
-            </p>
-          </section>
-
-          {/* Data Retention */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">Data Retention</h2>
-            <p className="text-zinc-300">
-              We retain your personal information only as long as necessary to fulfill the purposes outlined in this policy, comply with legal obligations,
-              resolve disputes, and enforce our agreements.
-            </p>
-          </section>
-
-          {/* Children's Privacy */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">Children's Privacy</h2>
-            <p className="text-zinc-300">
-              Our services are not intended for individuals under the age of 13. We do not knowingly collect personal information from children under 13. If we
-              discover that we have collected information from a child under 13, we will promptly delete such information.
-            </p>
-          </section>
-
-          {/* International Data Transfers */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">International Data Transfers</h2>
-            <p className="text-zinc-300">
-              If you are located outside the United States, please note that your information may be transferred to and processed in the United States, where
-              data protection laws may differ from those in your country.
-            </p>
-          </section>
-
-          {/* EU User Consent */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">EU User Consent (GDPR Compliance)</h2>
-            <p className="text-zinc-300 mb-3">
-              For users in the European Union, we comply with the General Data Protection Regulation (GDPR) and obtain appropriate consent for:
-            </p>
-            <ul className="list-disc pl-6 text-zinc-300 space-y-1 mb-4">
-              <li>Processing your personal data</li>
-              <li>Sharing information with third parties for advertising purposes</li>
-              <li>Using cookies and tracking technologies</li>
-              <li>Sending marketing communications</li>
-            </ul>
-            <p className="text-zinc-300">You may withdraw your consent at any time by contacting us.</p>
-          </section>
-
-          {/* Cookies */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">Cookies and Tracking Technologies</h2>
-            <p className="text-zinc-300 mb-3">Our website uses cookies and similar tracking technologies to:</p>
-            <ul className="list-disc pl-6 text-zinc-300 space-y-1 mb-4">
-              <li>Remember your preferences and settings</li>
-              <li>Analyze website traffic and usage patterns</li>
-              <li>Provide targeted advertising</li>
-              <li>Improve website functionality</li>
-            </ul>
-            <p className="text-zinc-300">
-              You can control cookie settings through your browser preferences. Please note that disabling cookies may affect website functionality.
-            </p>
-          </section>
-
-          {/* Marketing Communications */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">Marketing Communications</h2>
-            <p className="text-zinc-300 mb-3">With your consent, we may send you:</p>
-            <ul className="list-disc pl-6 text-zinc-300 space-y-1 mb-4">
-              <li>Service reminders and appointment confirmations</li>
-              <li>Promotional offers and special deals</li>
-              <li>Company news and updates</li>
-              <li>Customer satisfaction surveys</li>
-            </ul>
-            <p className="text-zinc-300 mb-3">You can opt out of marketing communications at any time by:</p>
-            <ul className="list-disc pl-6 text-zinc-300 space-y-1">
-              <li>Clicking the unsubscribe link in our emails</li>
-              <li>Contacting us directly</li>
-              <li>Updating your preferences in your account settings</li>
-            </ul>
-          </section>
-
-          {/* Policy Updates */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">Updates to This Policy</h2>
-            <p className="text-zinc-300 mb-3">We may update this Privacy Policy from time to time. We will notify you of any material changes by:</p>
-            <ul className="list-disc pl-6 text-zinc-300 space-y-1">
-              <li>Posting the updated policy on our website</li>
-              <li>Sending an email notification (if you have provided your email address)</li>
-              <li>Displaying a notice on our website</li>
-            </ul>
-          </section>
-
-          {/* Contact Information */}
-          <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-bold text-ink">Contact Information</h2>
-            <p className="text-zinc-300 mb-4">If you have any questions about this Privacy Policy or our privacy practices, please contact us:</p>
-
-            <div className="rounded-2xl border border-line bg-surface p-6">
-              <div className="space-y-2 text-zinc-300">
-                <p>
-                  <strong>Dirt-Less Detailing</strong>
-                </p>
-                <p>
-                  Email:{" "}
-                  <a href="mailto:brenden@dirtlessdetailing.com" className="font-semibold text-accent-hover hover:underline break-all">
-                    brenden@dirtlessdetailing.com
-                  </a>
-                </p>
-                <p>
-                  Phone:{" "}
-                  <CallLink className="font-semibold text-accent-hover hover:underline">
-                    253-252-9758
-                  </CallLink>
-                </p>
-                <p>Address: [your-business-address]</p>
-              </div>
-            </div>
-          </section>
-
-          {/* Footer Message */}
-          <section className="pt-6 border-t border-line">
-            <div className="rounded-2xl border border-line bg-surface p-6">
-              <p className="text-center font-medium text-zinc-300">
-                Your Privacy Matters: We are committed to protecting your privacy and handling your information responsibly. This policy is designed to be
-                transparent about our practices and your rights regarding your personal information.
-              </p>
-            </div>
-          </section>
-        </div>
+          <p>
+            Or use our{" "}
+            <Link href="/contact" className={textLink}>
+              contact page
+            </Link>
+            .
+          </p>
+        </Block>
       </div>
     </div>
   );
