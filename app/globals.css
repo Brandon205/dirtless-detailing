@@ -68,3 +68,14 @@
     }
   }
 }
+
+/* The hero's sweeping line (hero-wipe.tsx): visible while it crosses, gone when it arrives. */
+@keyframes wipe-line {
+  0%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

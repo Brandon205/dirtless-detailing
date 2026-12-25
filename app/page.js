@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HeroSlider } from "./components/hero-slider";
+import { HeroWipe } from "./components/hero-wipe";
 import HomePageSchema from "./jsonSchemas/HomePageSchema";
 import { StatsStrip } from "./components/StatsStrip";
 import { VideoEmbed } from "./components/VideoEmbed";
@@ -9,7 +9,6 @@ import { Button } from "./components/ui/Button";
 import { CardRail } from "./components/ui/CardRail";
 import { CtaBand } from "./components/ui/CtaBand";
 import { Faq } from "./components/ui/Faq";
-import { heroScrimClass } from "./components/ui/PageHero";
 import { Section, containerClass } from "./components/ui/Section";
 import { SectionHeader } from "./components/ui/SectionHeader";
 import { ServiceCard } from "./components/ui/ServiceCard";
@@ -19,14 +18,23 @@ import { serviceBySlug, servicesIn } from "../utils/services";
 const GOOGLE_REVIEWS = "https://www.google.com/localservices/prolist?g2lbs=ADZRdktLAaGKKobG3aZn2_Qd9tpM-f3ifTKQp4hXsZnMmVk1USpK7Ha4kZIeLdSCTp26Z3uD8UBdDwRY7Zqn7XZatg-9z1GI86mqJXoiFQCA1rCg0Vis_yQK9JiR9qrRMObWwAegw9aPUbKd01T05_4R3o4ry_qhHA%3D%3D&hl=en-US&gl=us&cs=1&ssta=1&q=dirtless%20detailing&oq=dirtless%20detailing&slp=MgA6HENoTUlxZVd0Nkl2SV9nSVY2UTZ0QmgyZWJnaVJSAggCYAB6-gFDaEprYVhKMGJHVnpjeUJrWlhSaGFXeHBibWRJNnZqVDFhcTRnSUFJV2h3UUFCQUJHQUFZQVNJU1pHbHlkR3hsYzNNZ1pHVjBZV2xzYVc1bmtnRVZZMkZ5WDJSbGRHRnBiR2x1WjE5elpYSjJhV05sbWdFa1EyaGtSRk5WYUU1TlJ6bHVVekJXU2xFd1JtNVRWVkpEV2pKYVNHTnVhRzVTVWtGQ3FnRTZFQUV5SGhBQklocEZwOXktNVEwdWdLbGRqT2pnOEdvLWlaQlZ5NUdlSjh3QjV6SVdFQUlpRW1ScGNuUnNaWE56SUdSbGRHRnBiR2x1Wi1BQkFBkgG0AgoNL2cvMTFzYnBjOV8zYgoNL2cvMTFmcDJwN3dtbgoNL2cvMTFrMndndnhyegoNL2cvMTFzbXZfbm13MQoLL2cvMXRmM2I3bHQKDS9nLzExZ2w0dDJkY20KDC9nLzEyNjBieGxoNgoNL2cvMTFwMTN5MnQ4cQoNL2cvMTFjbnpuX3p3agoNL2cvMTFqcTlwcGtfNwoNL2cvMTFneTRsejU5aAoNL2cvMTF0ZDhjN195NQoNL2cvMTFrNDVzNzVmcwoNL2cvMTFnMnhjbHBxMwoNL2cvMTFzNTFrN2YzdAoNL2cvMTFzM2YwMHZzcAoML2cvMTFnem44M3diCg0vZy8xMW5uMGhzanF2Cg0vZy8xMWZxcXoxdmdwCg0vZy8xMXQ0ZmprMDltEgQSAggBEgQKAggB&src=2&spp=Cg0vZy8xMXNicGM5XzNiOtABV2h3UUFCQUJHQUFZQVNJU1pHbHlkR3hsYzNNZ1pHVjBZV2xzYVc1bmtnRVZZMkZ5WDJSbGRHRnBiR2x1WjE5elpYSjJhV05sbWdFa1EyaGtSRk5WYUU1TlJ6bHVVekJXU2xFd1JtNVRWVkpEV2pKYVNHTnVhRzVTVWtGQ3FnRTZFQUV5SGhBQklocEZwOXktNVEwdWdLbGRqT2pnOEdvLWlaQlZ5NUdlSjh3QjV6SVdFQUlpRW1ScGNuUnNaWE56SUdSbGRHRnBiR2x1Wnc9PQ%3D%3D&serdesk=1&lrlstt=1682530844021&ved=2ahUKEwiSvKHoi8j-AhWfHjQIHT0kD2MQvS56BAgwEAE&scp=ChpnY2lkOmNhcl9kZXRhaWxpbmdfc2VydmljZRJgEhIJeUAf2e38kFQRVTQwKEuFSMMiMkRpcnQtTGVzcyBEZXRhaWxpbmcsIDkzMDUgMjA1dGggQXZlIEUsIEJvbm5leSBMYWtlKhQNCAEeHBXFWjC3HQgBHhwlxVowtzAAGhJkaXJ0bGVzcyBkZXRhaWxpbmciEmRpcnRsZXNzIGRldGFpbGluZyoVQ2FyIGRldGFpbGluZyBzZXJ2aWNl#ts=3";
 const FACEBOOK_REVIEWS = "https://www.facebook.com/DirtLessDetailing/reviews";
 
-const heroImages = [
-  "/assets/images/showcase/range-rover-left.webp",
-  "/assets/images/showcase/ceramicBeads1.webp",
-  "/assets/images/showcase/redGTRWipe.jpg",
-  "/assets/images/showcase/brandonBMW.jpg",
-  "/assets/images/showcase/fordGTBack.webp",
-  "/assets/images/showcase/driverNewLexus.webp",
-  "/assets/images/correction/bPressure.jpg"
+// The hero's before/after slideshow. Each pair must be shot from the same spot.
+const heroPairs = [
+  {
+    before: "/assets/images/before&afters/ramCorrectB.jpg",
+    after: "/assets/images/before&afters/ramCorrectA.jpg",
+    alt: "black Ram truck, paint correction"
+  },
+  {
+    before: "/assets/images/before&afters/subPassB.jpg",
+    after: "/assets/images/before&afters/subPassA.jpg",
+    alt: "passenger seat and floor, full interior detail"
+  },
+  {
+    before: "/assets/images/before&afters/subDriveB.jpg",
+    after: "/assets/images/before&afters/subDriveA.jpg",
+    alt: "driver floor, interior restoration"
+  }
 ];
 
 // `highlight` is the sentence shown in white semibold.
@@ -102,8 +110,8 @@ export default function Home() {
     <div className="bg-page text-ink">
       <HomePageSchema />
 
-      <HeroSlider images={heroImages} overlayClassName={heroScrimClass} className="h-auto min-h-[640px] lg:h-[90vh] lg:min-h-[680px]">
-        <div className={`${containerClass} relative z-50 py-32 lg:py-24`}>
+      <HeroWipe pairs={heroPairs} className="min-h-[640px] lg:h-[90vh] lg:min-h-[680px]">
+        <div className={`${containerClass} py-32 lg:py-24`}>
           <p className="text-eyebrow font-bold uppercase text-accent">Buckley, WA · Mobile from Kent to Graham</p>
           <h1 className="mt-4 max-w-4xl text-balance text-hero-sm font-extrabold text-white md:text-hero">Your Ceramic Coating & Auto Detailing Specialists</h1>
           <p className="mt-6 max-w-2xl text-lead text-zinc-200">
@@ -129,7 +137,7 @@ export default function Home() {
             </span>
           </Link>
         </div>
-      </HeroSlider>
+      </HeroWipe>
 
       <StatsStrip />
 
