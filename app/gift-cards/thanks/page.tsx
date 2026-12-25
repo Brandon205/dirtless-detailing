@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import { CheckCircle2 } from "lucide-react";
 import { Button } from "../../components/ui/Button";
 import { Section } from "../../components/ui/Section";
-import { crmPost } from "../../../utils/crm";
+import { crmPost, readRefParam } from "../../../utils/crm";
 
 export const metadata: Metadata = { title: "Thank you", robots: { index: false, follow: false } };
 
 type Summary = { title: string; valueCents: number; paid: boolean; recipientName: string | null; sentTo: string | null };
 
 /** Stripe sends buyers here: the CRM activates the card (if the webhook hasn't yet) and says where it went. */
-export default async function GiftCardThanks({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
-  const { session_id } = await searchParams;
-  const r = session_id ? await crmPost<Summary>("/gift-cards/confirm", { sessionId: session_id }) : null;
+export default async function GiftCardThanks({ searchParams }: { searchParams: Promise<{ session_id?: string | string[] }> }) {
+  const sessionId = readRefParam((await searchParams).session_id);
+  const r = sessionId ? await crmPost<Summary>("/gift-cards/confirm", { sessionId }) : null;
   const s = r?.ok ? r.data : null;
   return (
     <Section className="pt-32 md:pt-40" containerClassName="max-w-2xl 2xl:max-w-2xl">

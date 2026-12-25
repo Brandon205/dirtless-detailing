@@ -60,7 +60,13 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
   // Back from Stripe without paying: free the time they were holding.
   useEffect(() => {
     if (!canceledRef) return;
-    releaseBooking(canceledRef).then(() => setNotice("No deposit was taken and that time is free again. Pick your services and a time below to try again."));
+    releaseBooking(canceledRef).then((r) =>
+      setNotice(
+        r.ok && r.data?.released
+          ? "No deposit was taken and that time is free again. Pick your services and a time below to try again."
+          : "We couldn't tell if that booking went through. If you paid the deposit, you'll have a receipt by email and don't need to book again. If not, pick your services and a time below.",
+      ),
+    );
   }, [canceledRef]);
 
   const lengthFt = kind === "car" ? null : Number(length) || null;
@@ -141,7 +147,7 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
       notes: contact.notes,
     });
     if (r.ok) {
-      window.location.href = r.data.url;
+      window.location.assign(r.data.url);
       return;
     }
     setSending(false);
@@ -336,7 +342,7 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
             </select>
           </Field>
           <Field label="Anything we should know? (optional)" className="sm:col-span-2">
-            <textarea rows={3} value={contact.notes} onChange={(e) => setContact({ ...contact, notes: e.target.value })} placeholder="Pet hair, stains, gate code…" className={inputClass} />
+            <textarea rows={3} maxLength={2000} value={contact.notes} onChange={(e) => setContact({ ...contact, notes: e.target.value })} placeholder="Pet hair, stains, gate code…" className={inputClass} />
           </Field>
         </div>
       </Section>

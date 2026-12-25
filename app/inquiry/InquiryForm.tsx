@@ -87,7 +87,7 @@ export default function InquiryForm({ services }: { services: string[] }) {
         </fieldset>
       )}
       <Field label="Questions or anything else we should know">
-        <textarea rows={5} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} className={inputClass} />
+        <textarea rows={5} maxLength={4000} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} className={inputClass} />
       </Field>
       <Turnstile onToken={setToken} resetKey={tokenKey} />
       {error && (

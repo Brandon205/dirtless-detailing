@@ -52,7 +52,7 @@ export default function GiftCardForm({ catalog }: { catalog: Catalog }) {
       message: f.message,
     });
     if (r.ok && r.data) {
-      window.location.href = r.data.url;
+      window.location.assign(r.data.url);
       return;
     }
     setSending(false);
@@ -71,7 +71,7 @@ export default function GiftCardForm({ catalog }: { catalog: Catalog }) {
           </Choice>
           <Choice selected={kind === "service"} onClick={() => setKind("service")}>
             <span className="font-bold">A specific detail</span>
-            <span className="text-sm text-muted">Covers it in full, tax included</span>
+            <span className="text-sm text-muted">Covers it for the size you pick, tax included</span>
           </Choice>
         </div>
         {kind === "amount" ? (

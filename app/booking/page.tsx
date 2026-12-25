@@ -4,7 +4,7 @@ import { Gift } from "lucide-react";
 import { CallLink } from "../components/CallTracking";
 import { Section } from "../components/ui/Section";
 import { SectionHeader } from "../components/ui/SectionHeader";
-import { crmCatalog } from "../../utils/crm";
+import { crmCatalog, readRefParam } from "../../utils/crm";
 import BookingForm from "./BookingForm";
 import { preselectFromParams } from "./preselect";
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.dirtlessdetailing.com/booking" },
 };
 
-type Params = { canceled?: string; service?: string; size?: string; addons?: string };
+type Params = { canceled?: string | string[]; service?: string; size?: string; addons?: string };
 
 const linkClass = "font-semibold text-accent-hover hover:underline";
 
@@ -47,7 +47,7 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
         </span>
       </p>
       {catalog ? (
-        <BookingForm catalog={catalog} canceledRef={params.canceled ?? null} preselect={preselectFromParams(catalog, params)} />
+        <BookingForm catalog={catalog} canceledRef={readRefParam(params.canceled)} preselect={preselectFromParams(catalog, params)} />
       ) : (
         <p className="rounded-2xl border border-line bg-surface p-6 text-center text-lg">
           Online booking is down for a moment. Please <CallLink className={linkClass}>call or text (253) 252-9758</CallLink> and we&apos;ll get you scheduled.

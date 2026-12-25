@@ -1,6 +1,6 @@
 "use server";
 
-import { crmPost, siteOrigin } from "../../utils/crm";
+import { crmPost, siteOrigin, SUBMIT_TIMEOUT_MS } from "../../utils/crm";
 
 export type GiftCardRequest = {
   turnstileToken: string;
@@ -15,5 +15,5 @@ export type GiftCardRequest = {
 
 /** Sends the order to the CRM; on success, Stripe's payment page to send them to. */
 export async function buyGiftCard(g: GiftCardRequest) {
-  return crmPost<{ url: string }>("/gift-cards", { ...g, returnOrigin: await siteOrigin() });
+  return crmPost<{ url: string }>("/gift-cards", { ...g, returnOrigin: await siteOrigin() }, SUBMIT_TIMEOUT_MS);
 }
