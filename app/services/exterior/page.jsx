@@ -62,7 +62,7 @@ const page = {
         )
       }
     ],
-    idealFor: "Vehicles needing a deep season reset or a foundation professional cleaning.",
+    idealFor: "Vehicles due for a seasonal deep clean, or getting their first professional detail.",
     note: {
       text: "Complete the detail. While your car is with us is the best time to get a neglected interior back in shape.",
       href: "/services/interior",

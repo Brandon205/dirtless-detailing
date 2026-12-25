@@ -60,9 +60,9 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
   // Back from Stripe without paying: free the time they were holding.
   useEffect(() => {
     if (!canceledRef) return;
-    releaseBooking(canceledRef).then((r) =>
+    releaseBooking(canceledRef).catch(() => null).then((r) =>
       setNotice(
-        r.ok && r.data?.released
+        r?.ok && r.data?.released
           ? "No deposit was taken and that time is free again. Pick your services and a time below to try again."
           : "We couldn't tell if that booking went through. If you paid the deposit, you'll have a receipt by email and don't need to book again. If not, pick your services and a time below.",
       ),
@@ -106,12 +106,12 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
   useEffect(() => {
     if (!lines.length) return;
     let stale = false;
-    getAvailability(month, where, durationMin || 60).then((r) => {
+    getAvailability(month, where, durationMin || 60).catch(() => ({ ok: false as const, error: "We couldn't load open times. Check your connection, then try another month, or call or text us." })).then((r) => {
       if (stale) return;
       if (r.ok) {
         setSlots({ key: slotsKey, days: r.data.days });
         setSlotsError(null);
-      } else setSlotsError(r.error);
+      } else setSlotsError(r.error ?? null);
     });
     return () => {
       stale = true;
@@ -145,13 +145,13 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
       time,
       heardAbout: contact.heardAbout,
       notes: contact.notes,
-    });
+    }).catch(() => ({ ok: false as const, error: "We couldn't send your booking. Check your connection and try again, or call or text us.", field: undefined, data: undefined }));
     if (r.ok) {
-      window.location.assign(r.data.url);
+      window.location.assign(r.data!.url);
       return;
     }
     setSending(false);
-    setError({ message: r.error, field: r.field });
+    setError({ message: r.error!, field: r.field });
     // A token works once; get a new one for the next try.
     setToken("");
     setTokenKey((k) => k + 1);
@@ -244,7 +244,7 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
 
       {/* 3. Where */}
       <Section dim={!lines.length}>
-        {step(3, "Where", where === "shop" || !!address.line1.trim())}
+        {step(3, "Where", lines.length > 0 && (where === "shop" || !!address.line1.trim()))}
         <div className="grid grid-cols-2 gap-3">
           <Choice selected={where === "shop"} onClick={() => setWhere("shop")} className="flex-col items-start gap-1">
             <span className="flex items-center gap-2 font-semibold">
@@ -491,7 +491,7 @@ function AddressField({ value, onChange, onPick, invalid }: { value: string; onC
   useEffect(() => {
     if (!typed.current || value.trim().length < 4) return;
     let stale = false;
-    const t = setTimeout(() => suggestAddresses(value).then((r) => !stale && (setList(r), setOpen(true))), 300);
+    const t = setTimeout(() => suggestAddresses(value).catch(() => []).then((r) => !stale && (setList(r), setOpen(true))), 300);
     return () => {
       stale = true;
       clearTimeout(t);
@@ -552,11 +552,11 @@ function Field({ label, className, children }: { label: string; className?: stri
 }
 
 function Label({ children }: { children: React.ReactNode }) {
-  return <span className="text-sm font-semibold uppercase tracking-wide text-muted">{children}</span>;
+  return <span className="text-sm font-semibold text-muted">{children}</span>;
 }
 
 function Section({ children, dim }: { children: React.ReactNode; dim?: boolean }) {
-  return <div className={cn("flex w-full flex-col gap-4 rounded-2xl border border-line bg-surface p-5 transition-opacity", dim && "opacity-60")}>{children}</div>;
+  return <div className={cn("flex w-full flex-col gap-4 rounded-2xl border border-line bg-surface p-5 transition-opacity", dim && "opacity-80")}>{children}</div>;
 }
 
 function Choice({ selected, disabled, onClick, className, children }: { selected: boolean; disabled?: boolean; onClick: () => void; className?: string; children: React.ReactNode }) {

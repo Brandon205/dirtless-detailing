@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarCheck, ChevronRight, Gift, Globe, MessageCircleQuestion, ShieldCheck, ShoppingCart, Tv } from "lucide-react";
 import { VideoEmbed } from "../components/VideoEmbed";
+import { latestVideo } from "../../utils/latestVideo";
 
 export const metadata = {
   title: "Quick Links & Resources",
@@ -69,8 +70,8 @@ export default function LinksPage() {
 
         <div className="mt-8">
           <p className="text-center text-eyebrow font-bold uppercase text-accent">Our latest video</p>
-          <h2 className="mb-4 mt-2 text-balance text-center text-xl font-bold">From Filthy to Factory Clean: Extreme Chevy Truck Detail</h2>
-          <VideoEmbed id="aeLztM3ng54" title="From Filthy to Factory Clean: Extreme Chevy Truck Detail" />
+          <h2 className="mb-4 mt-2 text-balance text-center text-xl font-bold">{latestVideo.title}</h2>
+          <VideoEmbed id={latestVideo.id} title={latestVideo.title} />
         </div>
 
         <Link href="/" className="mx-auto mt-8 flex items-center gap-2 text-sm text-muted hover:text-ink">

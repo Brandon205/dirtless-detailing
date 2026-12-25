@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Cloudflare Turnstile, the "not a robot" check on the booking and inquiry forms. Usually it
 // passes on its own; it only asks the visitor to click when something looks off.
@@ -22,12 +22,18 @@ const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 let loading: Promise<void> | null = null;
 function loadScript() {
   if (window.turnstile) return Promise.resolve();
-  loading ??= new Promise<void>((resolve) => {
+  loading ??= new Promise<void>((resolve, reject) => {
     window.onTurnstileLoad = () => resolve();
     const s = document.createElement("script");
     s.src = SCRIPT;
     s.async = true;
     s.defer = true;
+    // Blocked or offline: forget this attempt so the next form visit tries again.
+    s.onerror = () => {
+      loading = null;
+      s.remove();
+      reject(new Error("Turnstile didn't load"));
+    };
     document.head.appendChild(s);
   });
   return loading;
@@ -37,6 +43,7 @@ function loadScript() {
 export function Turnstile({ onToken, resetKey = 0 }: { onToken: (token: string) => void; resetKey?: number }) {
   const el = useRef<HTMLDivElement>(null);
   const cb = useRef(onToken);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     cb.current = onToken;
   }, [onToken]);
@@ -54,7 +61,7 @@ export function Turnstile({ onToken, resetKey = 0 }: { onToken: (token: string) 
         "expired-callback": () => cb.current(""),
         "error-callback": () => cb.current(""),
       });
-    });
+    }).catch(() => !gone && setFailed(true));
     return () => {
       gone = true;
       if (id && window.turnstile) window.turnstile.remove(id);
@@ -62,6 +69,12 @@ export function Turnstile({ onToken, resetKey = 0 }: { onToken: (token: string) 
     };
   }, [resetKey]);
 
-  if (!SITE_KEY) return <p className="text-sm text-red-400">The security check isn't set up yet (NEXT_PUBLIC_TURNSTILE_SITE_KEY).</p>;
+  if (!SITE_KEY) return <p className="text-sm text-danger">This form can&apos;t be sent right now. Please call or text (253) 252-9758.</p>;
+  if (failed)
+    return (
+      <p role="alert" className="text-sm text-danger">
+        The security check didn&apos;t load. Refresh the page, turn off any content blocker, or call or text (253) 252-9758.
+      </p>
+    );
   return <div ref={el} className="min-h-[65px]" />;
 }

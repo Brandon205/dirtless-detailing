@@ -49,7 +49,7 @@ export function CardRail({ label, gridClassName, rows = 1, children }: Props) {
     <div>
       <p className="mb-4 flex items-center gap-2 text-sm font-semibold text-muted md:hidden" aria-hidden="true">
         Swipe to see all {count} {label}
-        <MoveRight size={16} className="text-accent motion-safe:animate-pulse" />
+        <MoveRight size={16} className="text-accent" />
       </p>
 
       <div

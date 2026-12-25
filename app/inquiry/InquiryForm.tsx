@@ -26,10 +26,13 @@ export default function InquiryForm({ services }: { services: string[] }) {
     if (!f.phone.trim() && !f.email.trim()) return setError("Leave a phone number or an email so we can get back to you.");
     if (!token) return setError("Please finish the security check above the button.");
     setSending(true);
-    const r = await submitInquiry({ ...f, services: picked, turnstileToken: token });
+    const r = await submitInquiry({ ...f, services: picked, turnstileToken: token }).catch(() => ({
+      ok: false as const,
+      error: "We couldn't send your message. Check your connection and try again, or call or text us."
+    }));
     setSending(false);
     if (r.ok) return setSent(true);
-    setError(r.error);
+    setError(r.error ?? null);
     setToken("");
     setTokenKey((k) => k + 1);
   }
@@ -67,7 +70,7 @@ export default function InquiryForm({ services }: { services: string[] }) {
       </div>
       {services.length > 0 && (
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1.5 text-sm font-semibold uppercase tracking-wide text-muted">Services you&apos;re interested in</legend>
+          <legend className="mb-1.5 text-sm font-semibold text-muted">Services you&apos;re interested in</legend>
           <div className="flex flex-wrap gap-2">
             {services.map((s) => {
               const on = picked.includes(s);
@@ -110,7 +113,7 @@ export default function InquiryForm({ services }: { services: string[] }) {
 function Field({ label, className, children }: { label: string; className?: string; children: React.ReactNode }) {
   return (
     <label className={cn("flex flex-col gap-1.5", className)}>
-      <span className="text-sm font-semibold uppercase tracking-wide text-muted">{label}</span>
+      <span className="text-sm font-semibold text-muted">{label}</span>
       {children}
     </label>
   );

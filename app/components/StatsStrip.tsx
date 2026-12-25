@@ -1,7 +1,7 @@
 const stats = [
-  { value: "10 Years", label: "of experience" },
-  { value: "1,500+", label: "Details completed" },
-  { value: "40+", label: "5-star reviews" },
+  { value: "11 Years", label: "of experience" },
+  { value: "1,800+", label: "Details completed" },
+  { value: "50+", label: "5-star reviews" },
   { value: "In Shop", label: "or mobile services" }
 ];
 

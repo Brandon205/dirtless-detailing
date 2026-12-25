@@ -7,6 +7,7 @@ import { Faq } from "../components/ui/Faq";
 import { PageHero } from "../components/ui/PageHero";
 import { Section } from "../components/ui/Section";
 import { SectionHeader } from "../components/ui/SectionHeader";
+import { crmCatalog } from "../../utils/crm";
 
 export const metadata = {
   title: "About Us & FAQ",
@@ -22,7 +23,8 @@ export const metadata = {
 
 const linkClass = "font-semibold text-accent-hover hover:underline";
 
-const faqItems = [
+// `mobileFee` is the CRM's fee, such as "$50", or null if the CRM couldn't be reached.
+const faqItems = (mobileFee) => [
   {
     question: "Can you come to my apartment or workplace?",
     answer:
@@ -39,7 +41,9 @@ const faqItems = [
   {
     question: "What cities do you service?",
     answer:
-      "With our mobile service we can go to Bonney Lake, Buckley, Sumner, Enumclaw, Puyallup, Lake Tapps, Federal Way, Orting, South Prairie, Black Diamond, Milton, Edgewood and Graham. Our current mobile fee is $50, which covers packing, travel, setup and takedown time."
+      "With our mobile service we can go to Bonney Lake, Buckley, Sumner, Enumclaw, Puyallup, Lake Tapps, Federal Way, Orting, South Prairie, Black Diamond, Milton, Edgewood and Graham. " +
+      (mobileFee ? `Our current mobile fee is ${mobileFee}, which` : "There's a mobile fee, which") +
+      " covers packing, travel, setup and takedown time."
   },
   {
     question: "Do I have to be there the whole time you're working on my car?",
@@ -65,7 +69,13 @@ const faqItems = [
   }
 ];
 
-export default function About() {
+// Refresh the mobile fee every five minutes.
+export const revalidate = 300;
+
+export default async function About() {
+  const cents = (await crmCatalog())?.settings.mobileFeeCents;
+  const mobileFee = cents ? `$${(cents / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })}` : null;
+
   return (
     <div className="bg-page text-ink">
       <BaseSchema
@@ -108,7 +118,7 @@ export default function About() {
             <SectionHeader eyebrow="Our story" title="You shouldn't have to take time out of your busy day to clean your car." className="mb-6" />
             <div className="space-y-4 text-lg leading-relaxed text-zinc-300">
               <p>
-                We do the dirty work for you, leaving you free to do whatever you want. After more than 1,500 details over the last 10 years we&apos;ve seen it
+                We do the dirty work for you, leaving you free to do whatever you want. After more than 1,800 details over the last 11 years we&apos;ve seen it
                 all, and perfected how we tackle every part of it.
               </p>
               <p>
@@ -155,7 +165,7 @@ export default function About() {
             <SectionHeader eyebrow="The shop" title="Dirt-Less Detailing" className="mb-6" />
             <div className="space-y-4 text-lg leading-relaxed text-zinc-300">
               <p>
-                Dirt-Less Detailing was founded by Brenden (on the right in the picture), a detailer with 10 years of industry experience. We specialize in
+                Dirt-Less Detailing was founded by Brenden (on the right in the picture), a detailer with 11 years of industry experience. We specialize in
                 restoring your vehicle&apos;s beauty, inside and out. Our mission is simple: give you the best results and customer service your money can buy.
               </p>
               <p>
@@ -182,7 +192,7 @@ export default function About() {
               Send us an inquiry
             </Button>
           </div>
-          <Faq items={faqItems} />
+          <Faq items={faqItems(mobileFee)} />
         </div>
       </Section>
 

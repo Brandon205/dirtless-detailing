@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { cn } from "../../utils/cn";
@@ -9,16 +9,22 @@ type GalleryImage = { src: string; alt?: string };
 /** A grid of square photos. Click one to see it full size; arrow keys step through, Escape closes. */
 export default function ImageGallery({ images, altLabel = "Gallery", className }: { images: GalleryImage[]; altLabel?: string; className?: string }) {
   const [open, setOpen] = useState<number | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const altFor = (image: GalleryImage, index: number) => image.alt || `${altLabel}, photo ${index + 1}`;
 
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback((by: number) => setOpen((i) => (i === null ? i : (i + by + images.length) % images.length)), [images.length]);
 
+  // showModal keeps focus inside the viewer, closes on Escape and returns focus to the photo afterwards.
+  const isOpen = open !== null;
+  useEffect(() => {
+    if (isOpen) dialog.current?.showModal();
+  }, [isOpen]);
+
   useEffect(() => {
     if (open === null) return;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
     };
@@ -56,19 +62,19 @@ export default function ImageGallery({ images, altLabel = "Gallery", className }
       </div>
 
       {current && open !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={dialog}
           aria-label={altFor(current, open)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
-          onClick={close}
+          className="fixed inset-0 flex h-full max-h-none w-full max-w-none items-center justify-center bg-black/85 p-4 text-ink backdrop:bg-transparent"
+          onClick={() => dialog.current?.close()}
+          onClose={close}
         >
           <div className="relative h-[85vh] w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
             <Image src={current.src} alt={altFor(current, open)} fill quality={75} className="object-contain" sizes="(max-width: 1152px) 95vw, 1152px" />
           </div>
           <button
             type="button"
-            onClick={close}
+            onClick={() => dialog.current?.close()}
             aria-label="Close"
             className="absolute right-4 top-4 rounded-full bg-zinc-950/70 p-2 text-white hover:text-accent-hover"
           >
@@ -97,7 +103,7 @@ export default function ImageGallery({ images, altLabel = "Gallery", className }
               </p>
             </>
           )}
-        </div>
+        </dialog>
       )}
     </>
   );

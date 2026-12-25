@@ -8,8 +8,11 @@ import type { BookingSummary } from "../../utils/crm";
 
 const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
-/** After booking. With `booking` (back from the deposit page), shows what was booked. */
-export default function ConfirmationView({ booking }: { booking: BookingSummary | null }) {
+/**
+ * After booking. With `booking` (back from the deposit page), shows what was booked. `refundDays` is
+ * the CRM's cancellation window, null if the CRM couldn't be reached.
+ */
+export default function ConfirmationView({ booking, refundDays }: { booking: BookingSummary | null; refundDays: number | null }) {
   return (
     <section className="relative isolate min-h-screen overflow-hidden bg-page text-ink">
       <Image src="/assets/images/exterior/range-rover-right.jpg" priority alt="" fill sizes="100vw" className="-z-10 object-cover opacity-20" />
@@ -43,7 +46,9 @@ export default function ConfirmationView({ booking }: { booking: BookingSummary 
         </p>
         <p className="mt-4 rounded-xl border border-line bg-page/70 p-4 text-zinc-300">
           <span className="font-bold text-accent">Note: </span>
-          We have a 72 hour cancellation policy. Get a full refund on your deposit if you let us know at least 3 days before your appointment.
+          {refundDays === null
+            ? "Need to cancel? Call or text us as early as you can about your deposit."
+            : `Get a full refund on your deposit if you let us know at least ${refundDays} ${refundDays === 1 ? "day" : "days"} before your appointment.`}
         </p>
 
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

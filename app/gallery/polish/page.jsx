@@ -63,7 +63,7 @@ export default function PolishCoatGallery() {
     <GalleryPage
       hero={{
         title: "Exterior Polish & Coat gallery",
-        lead: "See what we can do with a single-stage polish and a ceramic spray coating.",
+        lead: "See what we can do with a single-stage polish and a 3-year ceramic coating.",
         image: "/assets/images/polish/36 plymouth.jpg",
         alt: "Polished 1936 Plymouth"
       }}

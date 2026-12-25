@@ -51,7 +51,7 @@ const page = {
             title="Heavy use & pet hair"
             image="/assets/images/before&afters/badInteriorBA.png"
             alt="Before and after of a heavily neglected interior"
-            price="$350 - $650+"
+            price="$445 - $650+"
             priceNote="Depending on size and condition"
           >
             Perfect for heavily used daily drivers, family cars, and vehicles with embedded dirt, spills, or strong smoke/musty odors. Includes deep extraction,

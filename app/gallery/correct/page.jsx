@@ -68,7 +68,7 @@ export default function CorrectCoatGallery() {
     <GalleryPage
       hero={{
         title: "Exterior Correct & Coat gallery",
-        lead: "The results of a multi-stage paint correction and a freshly applied ceramic coating: deep gloss, no swirls, and water that beads right off.",
+        lead: "The results of a multi-stage paint correction and a freshly applied ceramic coating: deep gloss, 70-95% of swirls and scratches removed, and water that beads right off.",
         image: "/assets/images/correction/genesis2.jpeg",
         alt: "Front right view of a ceramic coated Genesis in the sun"
       }}

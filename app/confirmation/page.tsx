@@ -1,4 +1,4 @@
-import { crmPost, readRefParam, type BookingSummary } from "../../utils/crm";
+import { crmCatalog, crmPost, readRefParam, type BookingSummary } from "../../utils/crm";
 import ConfirmationView from "./ConfirmationView";
 import type { Metadata } from "next";
 
@@ -17,6 +17,9 @@ export default async function ConfirmationPage({ searchParams }: { searchParams:
   const params = await searchParams;
   const sessionId = readRefParam(params.session_id);
   const ref = readRefParam(params.booking);
-  const summary = sessionId || ref ? await crmPost<BookingSummary>("/bookings/confirm", sessionId ? { sessionId } : { ref }) : null;
-  return <ConfirmationView booking={summary?.ok ? summary.data : null} />;
+  const [summary, catalog] = await Promise.all([
+    sessionId || ref ? crmPost<BookingSummary>("/bookings/confirm", sessionId ? { sessionId } : { ref }) : null,
+    crmCatalog()
+  ]);
+  return <ConfirmationView booking={summary?.ok ? summary.data : null} refundDays={catalog?.settings.depositRefundDays ?? null} />;
 }

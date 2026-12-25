@@ -63,6 +63,33 @@ export default function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [open, setOpen] = useState(null);
   const desktopRef = useRef(null);
+  const headerRef = useRef(null);
+  const barRef = useRef(null);
+  const openButtonRef = useRef(null);
+  const closeButtonRef = useRef(null);
+
+  // While the mobile menu covers the page: keep focus and scrolling inside it, then hand focus back.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const header = headerRef.current;
+    const behind = [...header.parentElement.children].filter((el) => el !== header).concat(barRef.current);
+    const openButton = openButtonRef.current;
+    behind.forEach((el) => (el.inert = true));
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current.focus();
+
+    // The menu is hidden from lg up, so a window that grows past it must not stay locked.
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const onResize = () => desktop.matches && setMobileOpen(false);
+    desktop.addEventListener("change", onResize);
+
+    return () => {
+      desktop.removeEventListener("change", onResize);
+      behind.forEach((el) => (el.inert = false));
+      document.body.style.overflow = "";
+      openButton.focus({ preventScroll: true });
+    };
+  }, [mobileOpen]);
 
   // Close on Escape.
   useEffect(() => {
@@ -92,9 +119,9 @@ export default function Nav() {
   };
 
   return (
-    <header className="relative z-50">
+    <header ref={headerRef} className="relative z-50">
       <nav className="absolute inset-x-0 top-0 bg-zinc-900/90" aria-label="Main">
-        <div className={`${containerClass} flex h-20 items-center justify-between gap-4`}>
+        <div ref={barRef} className={`${containerClass} flex h-20 items-center justify-between gap-4`}>
           <Link href="/" className="relative block h-[70px] w-[140px] shrink-0 lg:h-[80px] lg:w-[160px]" onClick={close}>
             <Image src="/assets/images/showcase/homepage-logo.png" alt="Dirt-Less Detailing home" className="object-cover" sizes="160px" priority fill />
           </Link>
@@ -151,6 +178,7 @@ export default function Nav() {
               <Phone aria-hidden="true" className="h-6 w-6" />
             </CallLink>
             <button
+              ref={openButtonRef}
               type="button"
               aria-label="Open menu"
               aria-expanded={mobileOpen}
@@ -169,7 +197,7 @@ export default function Nav() {
           className={`fixed inset-0 z-50 overflow-y-auto bg-page transition-opacity duration-300 lg:hidden ${mobileOpen ? "opacity-100" : "pointer-events-none invisible opacity-0"}`}
         >
           <div className="flex h-20 items-center justify-end px-6">
-            <button type="button" aria-label="Close menu" className="inline-flex size-11 items-center justify-center rounded-md text-zinc-100 hover:text-white" onClick={close}>
+            <button ref={closeButtonRef} type="button" aria-label="Close menu" className="inline-flex size-11 items-center justify-center rounded-md text-zinc-100 hover:text-white" onClick={close}>
               <X aria-hidden="true" className="h-8 w-8" />
             </button>
           </div>

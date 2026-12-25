@@ -62,7 +62,13 @@ const page = {
         )
       }
     ],
-    checklist: ["Perfect for Maintenance", "Time-Efficient", "Cost-Effective", "Maintains Fresh Appearance", "Protects Interior Surfaces"],
+    checklist: [
+      "Full vacuum and blow-out",
+      "Seats and upholstery spot cleaned",
+      "Hard surfaces cleaned and conditioned",
+      "Windows and mirrors cleaned",
+      "Door jambs wiped down"
+    ],
     note: {
       text: "Need something more intensive? For deep cleaning, stain extraction or heavy pet hair, our Full Interior Detail is the better fit.",
       href: "/services/interior",

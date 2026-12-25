@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "../../utils/cn";
-import { motion, AnimatePresence, easeInOut } from "framer-motion";
+import { motion, AnimatePresence, easeInOut, useReducedMotion } from "framer-motion";
 import React, { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
 
@@ -22,6 +22,8 @@ export const HeroSlider = ({
   direction?: "up" | "down";
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  // Visitors who ask for less motion keep the first photo; the arrow keys still change it.
+  const reducedMotion = useReducedMotion();
 
   const handleNext = useCallback(() => {
     setCurrentIndex((prevIndex) => (prevIndex + 1 === images.length ? 0 : prevIndex + 1));
@@ -43,7 +45,7 @@ export const HeroSlider = ({
     window.addEventListener("keydown", handleKeyDown);
 
     let interval: any;
-    if (autoplay) {
+    if (autoplay && !reducedMotion) {
       interval = setInterval(() => {
         handleNext();
       }, 5000);
@@ -53,7 +55,7 @@ export const HeroSlider = ({
       window.removeEventListener("keydown", handleKeyDown);
       clearInterval(interval);
     };
-  }, [handleNext, handlePrevious, autoplay]);
+  }, [handleNext, handlePrevious, autoplay, reducedMotion]);
 
   const slideVariants = {
     initial: {

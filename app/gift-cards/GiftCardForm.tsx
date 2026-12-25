@@ -50,7 +50,7 @@ export default function GiftCardForm({ catalog }: { catalog: Catalog }) {
       buyer: { name: f.buyerName, email: f.buyerEmail, phone: f.buyerPhone },
       recipient: { name: f.recipientName, email: toMe ? "" : f.recipientEmail },
       message: f.message,
-    });
+    }).catch(() => ({ ok: false as const, error: "We couldn't reach checkout. Check your connection and try again, or call or text us.", data: undefined }));
     if (r.ok && r.data) {
       window.location.assign(r.data.url);
       return;
@@ -192,7 +192,7 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-sm font-semibold uppercase tracking-wide text-muted">{label}</span>
+      <span className="text-sm font-semibold text-muted">{label}</span>
       {children}
     </label>
   );
