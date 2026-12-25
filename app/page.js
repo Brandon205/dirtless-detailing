@@ -23,7 +23,9 @@ const heroPairs = [
   {
     before: "/assets/images/before&afters/ramCorrectB.jpg",
     after: "/assets/images/before&afters/ramCorrectA.jpg",
-    alt: "black Ram truck, paint correction"
+    alt: "black Ram truck, paint correction",
+    // A 24px copy of the first "before", shown blurred until the real photo arrives.
+    blur: "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAOABgDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMFBAb/xAAkEAACAQQBAgcAAAAAAAAAAAABAgMABBEhBRJREyIxQWGB8P/EABYBAQEBAAAAAAAAAAAAAAAAAAIAAf/EABgRAQEAAwAAAAAAAAAAAAAAAAABAhFB/9oADAMBAAIRAxEAPwCNacnIJCbuaRx7At+xWlb0GdhHpGOpMDXwTUeUIk8nQGEROlzv7707iyXljIAJQnAYZFbtOv45rF7NvHnMLqPMFT17HNFKSILa3BXCvKo6iowNDtRRKTHr/9k="
   },
   {
     before: "/assets/images/before&afters/subPassB.jpg",
