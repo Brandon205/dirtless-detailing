@@ -186,7 +186,7 @@ export default function GiftCardForm({ catalog }: { catalog: Catalog }) {
           <Field label="Your name">
             <input value={f.buyerName} onChange={(e) => setF({ ...f, buyerName: e.target.value })} autoComplete="name" className={inputClass} />
           </Field>
-          <Field label="Your email (for the receipt)">
+          <Field label={toMe ? "Your email (for the gift card and receipt)" : "Your email (for the receipt)"}>
             <input type="email" value={f.buyerEmail} onChange={(e) => setF({ ...f, buyerEmail: e.target.value })} autoComplete="email" className={inputClass} />
           </Field>
           <Field label="Phone (optional)">

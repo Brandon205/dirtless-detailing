@@ -131,7 +131,7 @@ const faqs = [
         <Link href="/booking" className={faqLink}>
           booking page
         </Link>
-        , then hold it with a small deposit. Expect a text from us the day before your detail to make sure the time still works, and we&apos;ll see you then!
+        , then hold it with a small deposit. We&apos;ll email you once your time is confirmed, or text you if there&apos;s a problem with it. Expect a text from us the night before your detail to make sure the time still works, and we&apos;ll see you then!
       </>
     )
   }

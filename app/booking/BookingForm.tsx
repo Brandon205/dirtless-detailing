@@ -44,6 +44,18 @@ function addMonths(month: string, n: number) {
 const monthTitle = (month: string) => new Date(`${month}-15T12:00:00Z`).toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const dayTitle = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
 
+// The CRM doesn't say whether a per-foot service is for boats or RVs, so its name does. A name with
+// neither kind of word shows for both.
+const BOAT = /boat|watercraft|marine|jet ?ski/i;
+const RV = /\brvs?\b|trailer|camper|motor ?home/i;
+function fitsVehicle(s: Service, kind: Kind) {
+  if (kind === "car") return s.priceType !== "per_foot";
+  if (s.priceType === "by_size") return false;
+  const boat = BOAT.test(s.name);
+  const rv = RV.test(s.name);
+  return boat === rv || (kind === "boat" ? boat : rv);
+}
+
 function priceOf(s: Service, sizeClassId: string | null, lengthFt: number | null) {
   if (s.priceType === "by_size") {
     const p = sizeClassId ? s.prices.find((x) => x.sizeClassId === sizeClassId) : undefined;
@@ -139,8 +151,7 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
   const lengthFt = kind === "car" ? null : Number(length) || null;
   const basis = { sizeClassId: kind === "car" ? sizeId : null, lengthFt };
   const vehicleReady = kind === "car" ? !!sizeId : !!lengthFt;
-  // RVs and boats only see the per-foot services; cars only see the rest.
-  const forVehicle = services.filter((s) => (kind === "car" ? s.priceType !== "per_foot" : s.priceType !== "by_size"));
+  const forVehicle = services.filter((s) => fitsVehicle(s, kind));
   const mains = forVehicle.filter((s) => !s.isAddon);
   const pickedMains = picked.filter((id) => mains.some((m) => m.id === id));
   const addonState = (id: string) => {
@@ -159,12 +170,6 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
   const fee = where === "mobile" ? settings.mobileFeeCents : 0;
   const subtotal = lines.reduce((s, l) => s + l.price.cents, 0) + fee;
   const durationMin = lines.reduce((s, l) => s + (l.price.durationMin || 0), 0);
-
-  // Changing the vehicle drops services it can't have.
-  useEffect(() => {
-    setPicked((p) => p.filter((id) => forVehicle.some((s) => s.id === id)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [kind]);
 
   // Open times for the month shown.
   const [slotsError, setSlotsError] = useState<string | null>(null);
@@ -252,7 +257,7 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
               { value: "boat", label: "Boat", icon: <Sailboat /> },
             ] as const
           ).map((o) => (
-            <Choice key={o.value} selected={kind === o.value} onClick={() => setKind(o.value)} className="flex-col items-center gap-2 text-center">
+            <Choice key={o.value} selected={kind === o.value} onClick={() => chooseKind(o.value)} className="flex-col items-center gap-2 text-center">
               {o.icon}
               <span>{o.label}</span>
             </Choice>
@@ -391,7 +396,7 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
           <Field label="Name" className="sm:col-span-2">
             <Input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} autoComplete="name" />
           </Field>
-          <Field label="Mobile phone (we text to confirm)">
+          <Field label="Mobile phone (we text the night before)">
             <Input type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} autoComplete="tel" />
           </Field>
           <Field label="Email (for your receipt)">
@@ -438,7 +443,7 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
         )}
         <div className="rounded-xl border border-line bg-page/60 p-4 text-zinc-300">
           A <strong className="text-ink">{settings.depositPercent}% deposit</strong> holds your spot; you&apos;ll see the exact amount on the secure Stripe payment page. The rest is due
-          after the detail. Cancel at least {settings.depositRefundDays} days ahead for a full deposit refund. We&apos;ll text you to confirm.
+          after the detail. Cancel at least {settings.depositRefundDays} days ahead for a full deposit refund. We&apos;ll email you once your time is confirmed, or text you if there&apos;s a problem with it.
         </div>
         <Turnstile onToken={setToken} resetKey={tokenKey} />
         {error && (
@@ -458,6 +463,12 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
       </Section>
     </div>
   );
+
+  // Changing the vehicle drops services it can't have.
+  function chooseKind(next: Kind) {
+    setKind(next);
+    setPicked((p) => p.filter((id) => services.some((s) => s.id === id && fitsVehicle(s, next))));
+  }
 
   function toggle(id: string) {
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
@@ -517,8 +528,8 @@ function MonthGrid({ month, days, selected, onSelect }: { month: string; days: D
               aria-pressed={picked}
               aria-label={`${dayTitle(d)}: ${open ? `${open} open` : "nothing open"}`}
               className={cn(
-                "flex h-14 flex-col items-center justify-center gap-1 rounded-md transition-colors",
-                picked ? "bg-accent text-on-accent" : open ? "bg-page hover:bg-line-strong" : "text-zinc-500",
+                "flex h-14 flex-col items-center justify-center gap-1 rounded-md border-2 transition-colors",
+                picked ? "border-accent bg-accent/15" : open ? "border-transparent bg-page hover:bg-line-strong" : "border-transparent text-zinc-500",
                 !inMonth && "invisible",
               )}
             >
@@ -529,7 +540,7 @@ function MonthGrid({ month, days, selected, onSelect }: { month: string; days: D
                     s === "open" || s === "booked" ? (
                       <span
                         key={i}
-                        className={cn("h-1.5 w-2.5 rounded-full", s === "open" ? (picked ? "bg-zinc-950" : "bg-success") : picked ? "border border-zinc-950" : "border border-zinc-500")}
+                        className={cn("h-1.5 w-2.5 rounded-full", s === "open" ? "bg-success" : "border border-zinc-500")}
                       />
                     ) : null,
                   )}

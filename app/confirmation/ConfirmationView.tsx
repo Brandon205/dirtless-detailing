@@ -43,8 +43,8 @@ export default function ConfirmationView({ booking, refundDays }: { booking: Boo
         )}
 
         <p className="mt-8 text-lead text-zinc-200">
-          We&apos;ll confirm your appointment soon, and you can expect a text from us the night before to make sure the date still works. Questions in the
-          meantime? Give us a call or text.
+          We&apos;ll email you once your time is confirmed, or text you if there&apos;s a problem with it. You can also expect a text from us the night
+          before to make sure it still works. Questions in the meantime? Give us a call or text.
         </p>
         <p className="mt-4 rounded-xl border border-line bg-page/70 p-4 text-zinc-300">
           <span className="font-bold text-accent">Note: </span>
