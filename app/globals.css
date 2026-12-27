@@ -79,3 +79,23 @@
     opacity: 0;
   }
 }
+
+/* Tailwind 4 leaves buttons with the arrow cursor; show the hand on anything you can press. */
+@layer base {
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+}
+
+/* Header dropdowns ease in. */
+.menu-in {
+  animation: menu-in 160ms ease-out;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.375rem;
+  }
+}

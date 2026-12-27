@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import { CallLink, REAL_PHONE_DISPLAY } from "./components/CallTracking";
 import { Button, buttonClasses } from "./components/ui/Button";
@@ -29,6 +30,8 @@ const menus = {
   ]
 };
 
+// The underline that marks the section you're in.
+const activeClass = "underline decoration-accent decoration-2 underline-offset-8";
 const linkClass = "rounded-md px-3 py-2 font-bold text-zinc-100 transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 // Menu section labels are <p>, not headings, so no heading renders before the page's <h1>.
 const menuLabel = "mb-3 text-eyebrow font-bold uppercase text-muted";
@@ -43,16 +46,42 @@ function PhotoLink({ item, onClick }) {
   );
 }
 
-function Dropdown({ id, label, open, onToggle, panelClass, children }) {
+// Mouse users open a menu by pointing at it; touch and keyboard users press the button.
+function Dropdown({ id, label, open, active, onOpen, onClose, onToggle, panelClass, children }) {
+  const hovering = useRef(false);
+  const leaving = useRef();
+  useEffect(() => () => clearTimeout(leaving.current), []);
+
+  const enter = (e) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(leaving.current);
+    hovering.current = true;
+    onOpen();
+  };
+  // A short grace period, so cutting a corner on the way into the menu doesn't close it.
+  const leave = (e) => {
+    if (e.pointerType !== "mouse") return;
+    hovering.current = false;
+    leaving.current = setTimeout(onClose, 200);
+  };
+
   return (
-    <div className="relative">
-      <button type="button" className={`${linkClass} inline-flex items-center gap-1`} aria-expanded={open} aria-controls={`menu-${id}`} onClick={onToggle}>
+    <div className="relative" onPointerEnter={enter} onPointerLeave={leave}>
+      <button
+        type="button"
+        className={`${linkClass} ${active ? activeClass : ""} ${open ? "text-accent-hover" : ""} inline-flex cursor-pointer items-center gap-1`}
+        aria-expanded={open}
+        aria-controls={`menu-${id}`}
+        // A click while hovering keeps the menu open. detail is 0 for Enter and Space, which always toggle.
+        onClick={(e) => (hovering.current && e.detail > 0 ? onOpen() : onToggle())}
+      >
         {label}
         <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div id={`menu-${id}`} className={`absolute left-0 top-full z-10 mt-3 rounded-xl border border-line bg-surface p-5 shadow-2xl ${panelClass}`}>
-          {children}
+        // The padding bridges the gap to the panel, so the pointer never leaves the menu on the way down.
+        <div id={`menu-${id}`} className="absolute left-0 top-full z-10 pt-3">
+          <div className={`menu-in rounded-xl border border-line bg-surface p-5 shadow-2xl ${panelClass}`}>{children}</div>
         </div>
       )}
     </div>
@@ -62,6 +91,11 @@ function Dropdown({ id, label, open, onToggle, panelClass, children }) {
 export default function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [open, setOpen] = useState(null);
+  const pathname = usePathname();
+  const current = (prefix) => pathname.startsWith(prefix);
+  const pageProps = (href) => (pathname === href ? { className: `${linkClass} ${activeClass}`, "aria-current": "page" } : { className: linkClass });
+  // Closes one menu without shutting another that has opened since.
+  const closeMenu = (name) => setOpen((now) => (now === name ? null : now));
   const desktopRef = useRef(null);
   const headerRef = useRef(null);
   const barRef = useRef(null);
@@ -120,7 +154,7 @@ export default function Nav() {
 
   return (
     <header ref={headerRef} className="relative z-50">
-      <nav className="absolute inset-x-0 top-0 bg-zinc-900/90" aria-label="Main">
+      <nav className="absolute inset-x-0 top-0 border-b border-white/10 bg-zinc-950/90 lg:bg-zinc-950/80 lg:backdrop-blur-md" aria-label="Main">
         <div ref={barRef} className={`${containerClass} flex h-20 items-center justify-between gap-4`}>
           <Link href="/" className="relative block h-[70px] w-[140px] shrink-0 lg:h-[80px] lg:w-[160px]" onClick={close}>
             <Image src="/assets/images/showcase/homepage-logo.png" alt="Dirt-Less Detailing home" className="object-cover" sizes="160px" priority fill />
@@ -128,10 +162,10 @@ export default function Nav() {
 
           {/* Desktop */}
           <div ref={desktopRef} className="hidden items-center gap-1 lg:flex">
-            <Link href="/" className={linkClass}>
+            <Link href="/" {...pageProps("/")} onClick={close}>
               Home
             </Link>
-            <Dropdown id="services" label="Services" open={open === "services"} onToggle={() => toggle("services")} panelClass="grid w-[44rem] grid-cols-3 gap-5">
+            <Dropdown id="services" label="Services" open={open === "services"} active={current("/services")} onOpen={() => setOpen("services")} onClose={() => closeMenu("services")} onToggle={() => toggle("services")} panelClass="grid w-[44rem] grid-cols-3 gap-5">
               {menus.services.map((section) => (
                 <div key={section.title}>
                   <p className={menuLabel}>{section.title}</p>
@@ -145,7 +179,7 @@ export default function Nav() {
                 </div>
               ))}
             </Dropdown>
-            <Dropdown id="galleries" label="Galleries" open={open === "galleries"} onToggle={() => toggle("galleries")} panelClass="w-[30rem]">
+            <Dropdown id="galleries" label="Galleries" open={open === "galleries"} active={current("/gallery")} onOpen={() => setOpen("galleries")} onClose={() => closeMenu("galleries")} onToggle={() => toggle("galleries")} panelClass="w-[30rem]">
               {menus.galleries.map((section) => (
                 <div key={section.title}>
                   <p className={menuLabel}>{section.title}</p>
@@ -159,10 +193,10 @@ export default function Nav() {
                 </div>
               ))}
             </Dropdown>
-            <Link href="/about" className={linkClass}>
+            <Link href="/about" {...pageProps("/about")} onClick={close}>
               About
             </Link>
-            <Link href="/contact" className={linkClass}>
+            <Link href="/contact" {...pageProps("/contact")} onClick={close}>
               Contact
             </Link>
           </div>

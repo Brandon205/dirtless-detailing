@@ -79,13 +79,15 @@ const reviews = [
   }
 ];
 
+const faqLink = "font-semibold text-accent-hover hover:underline";
+
 const faqs = [
   {
     question: "How do I wash and maintain a ceramic coating?",
     answer: (
       <>
         Our full Ceramic Coating Maintenance Guide is on our{" "}
-        <Link href="/products?category=Ceramic Maintenance#ceramic-guide" className="font-semibold text-accent-hover hover:underline">
+        <Link href="/products?category=Ceramic Maintenance#ceramic-guide" className={faqLink}>
           Products page
         </Link>
         . It covers everything you need to know, including the products and techniques we recommend.
@@ -97,7 +99,7 @@ const faqs = [
   {
     question: "After dropping off I won't have a ride home. What are my options?",
     answerText:
-      "No worries, it happens all the time! We've brought people back home, picked their car up and dropped it off later, and we've even had customers order an Uber straight from our shop. All of these are included as long as you're within 20 minutes of our shop. Let us know which option works best for you!"
+      "No worries, it happens all the time! If you're within 20 minutes of our shop, we can sometimes drive you home after you drop off your car, or pick your car up and drop it off later, at no extra charge. You're also welcome to order your own Uber straight from our shop. Let us know which option works best for you!"
   },
   {
     question: "What areas do you service?",
@@ -111,12 +113,27 @@ const faqs = [
   },
   {
     question: "Do you offer gift cards?",
-    answerText: "Yes! Buy one for any amount or a specific service on our gift cards page and it's emailed right away, or call or text us."
+    answer: (
+      <>
+        Yes! Buy one for any amount or a specific service on our{" "}
+        <Link href="/gift-cards" className={faqLink}>
+          gift cards page
+        </Link>{" "}
+        and it&apos;s emailed right away, or call or text us.
+      </>
+    )
   },
   {
     question: "How does booking with Dirt-Less Detailing work?",
-    answerText:
-      "Pick your services and an open time on our booking page, then hold it with a small deposit. Expect a text from us the day before your detail to make sure the time still works, and we'll see you then!"
+    answer: (
+      <>
+        Pick your services and an open time on our{" "}
+        <Link href="/booking" className={faqLink}>
+          booking page
+        </Link>
+        , then hold it with a small deposit. Expect a text from us the day before your detail to make sure the time still works, and we&apos;ll see you then!
+      </>
+    )
   }
 ].map((f) => ({ ...f, answer: f.answer ?? f.answerText }));
 

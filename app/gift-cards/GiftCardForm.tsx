@@ -1,15 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Gift, Loader2 } from "lucide-react";
 import type { Catalog } from "../../utils/crm";
 import { cn } from "../../utils/cn";
 import { Turnstile } from "../components/Turnstile";
+import { readDraft, saveDraft } from "../components/formDraft";
 import { buyGiftCard } from "./actions";
 
 // Buying a gift card. The CRM prices service cards again and takes payment through Stripe; the card
 // is emailed to the recipient (or to the buyer to pass on).
 
+const DRAFT = "gift-card-draft";
+type Draft = {
+  kind: "amount" | "service";
+  amount: number | "custom";
+  custom: string;
+  serviceId: string;
+  sizeId: string;
+  toMe: boolean;
+  f: { buyerName: string; buyerEmail: string; buyerPhone: string; recipientName: string; recipientEmail: string; message: string };
+};
 const AMOUNTS = [5000, 10000, 15000, 20000, 30000];
 const money = (cents: number) => `$${(cents / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
 const inputClass = "w-full rounded-lg border border-line-strong bg-page px-3 py-3 text-lg text-ink outline-none focus:border-accent";
@@ -27,6 +38,33 @@ export default function GiftCardForm({ catalog }: { catalog: Catalog }) {
   const [tokenKey, setTokenKey] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+
+  // Back from the payment page: put what they'd filled in back.
+  useEffect(() => {
+    const d = readDraft<Draft>(DRAFT);
+    if (!d) return;
+    // Storage only exists in the browser, so this has to happen after the first draw.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setKind(d.kind);
+    setAmount(d.amount);
+    setCustom(d.custom);
+    setServiceId(d.serviceId);
+    setSizeId(d.sizeId);
+    setToMe(d.toMe);
+    setF(d.f);
+  }, []);
+
+  // The browser's Back button can bring the page back exactly as it was left, mid-send.
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      setSending(false);
+      setToken("");
+      setTokenKey((k) => k + 1);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
 
   const service = services.find((s) => s.id === serviceId);
   const bySize = service?.priceType === "by_size";
@@ -52,6 +90,7 @@ export default function GiftCardForm({ catalog }: { catalog: Catalog }) {
       message: f.message,
     }).catch(() => ({ ok: false as const, error: "We couldn't reach checkout. Check your connection and try again, or call or text us.", data: undefined }));
     if (r.ok && r.data) {
+      saveDraft(DRAFT, { kind, amount, custom, serviceId, sizeId, toMe, f } satisfies Draft);
       window.location.assign(r.data.url);
       return;
     }

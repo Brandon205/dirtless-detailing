@@ -29,7 +29,7 @@ export type BookingRequest = {
 
 /** Sends the booking to the CRM; on success, the deposit page on Stripe to send them to. */
 export async function submitBooking(b: BookingRequest) {
-  return crmPost<{ url: string }>("/bookings", { ...b, returnOrigin: await siteOrigin() }, SUBMIT_TIMEOUT_MS);
+  return crmPost<{ url: string; ref?: string }>("/bookings", { ...b, returnOrigin: await siteOrigin() }, SUBMIT_TIMEOUT_MS);
 }
 
 /** They came back from Stripe without paying: free the time they were holding. */

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CalendarCheck, Check } from "lucide-react";
 import { CallLink } from "../components/CallTracking";
+import { ClearDraft } from "../components/ClearDraft";
 import { Button, buttonClasses } from "../components/ui/Button";
 import { containerClass } from "../components/ui/Section";
 import { cn } from "../../utils/cn";
@@ -22,6 +23,7 @@ export default function ConfirmationView({ booking, refundDays }: { booking: Boo
         </span>
         <h1 className="mt-6 text-balance text-hero-sm font-extrabold md:text-hero">Thanks for booking with us!</h1>
 
+        {booking && <ClearDraft name="booking-draft" />}
         {booking && (
           <div className="mt-8 rounded-2xl border border-line bg-surface/95 p-6 text-left">
             <p className="flex items-center gap-3 text-2xl font-bold">

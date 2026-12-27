@@ -5,6 +5,7 @@ import { CalendarDays, Car, Check, ChevronLeft, ChevronRight, Loader2, MapPin, S
 import type { AddressSuggestion, Catalog, DaySlots, Service } from "../../utils/crm";
 import { cn } from "../../utils/cn";
 import { Turnstile } from "../components/Turnstile";
+import { readDraft, saveDraft } from "../components/formDraft";
 import { buttonClasses } from "../components/ui/Button";
 import { getAvailability, releaseBooking, submitBooking, suggestAddresses } from "./actions";
 import type { Preselect } from "./preselect";
@@ -15,6 +16,21 @@ import type { Preselect } from "./preselect";
 type Kind = "car" | "rv" | "boat";
 const TZ = "America/Los_Angeles";
 const money = (cents: number) => `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
+const DRAFT = "booking-draft";
+type Draft = {
+  kind: Kind;
+  sizeId: string | null;
+  length: string;
+  picked: string[];
+  where: "shop" | "mobile";
+  address: { line1: string; city: string; zip: string };
+  month: string;
+  day: string;
+  time: string;
+  contact: { name: string; phone: string; email: string; vehicle: string; heardAbout: string; notes: string };
+  /** The time being held while they're on the payment page. */
+  ref?: string;
+};
 const HEARD = ["Google", "Facebook", "Instagram", "A friend or family member", "Drove by the shop", "Returning customer", "Other"];
 
 function todayKey() {
@@ -57,17 +73,68 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
-  // Back from Stripe without paying: free the time they were holding.
+  const [slots, setSlots] = useState<{ key: string; days: DaySlots } | null>(null);
+
+  // Giving up an unpaid booking frees the time it was holding.
+  const [releasing, setReleasing] = useState(!!canceledRef);
+  const restored = useRef(false);
+  function release(ref: string) {
+    setReleasing(true);
+    releaseBooking(ref)
+      .catch(() => null)
+      .then((r) => {
+        setReleasing(false);
+        setSlots(null);
+        const draft = readDraft<Draft>(DRAFT);
+        if (r?.ok && draft) saveDraft(DRAFT, { ...draft, ref: undefined });
+        setNotice(
+          r?.ok && r.data?.released
+            ? `No deposit was taken and that time is free again. ${restored.current ? "Your details are still filled in below." : "Pick your services and a time below to try again."}`
+            : "We couldn't tell if that booking went through. If you paid the deposit, you'll have a receipt by email and don't need to book again. If not, check your services and time below.",
+        );
+      });
+  }
+
+  // Back from the payment page: put what they'd filled in back, and free the held time. Stripe's own
+  // back link says which booking in the address; the browser's Back button relies on the saved one.
   useEffect(() => {
-    if (!canceledRef) return;
-    releaseBooking(canceledRef).catch(() => null).then((r) =>
-      setNotice(
-        r?.ok && r.data?.released
-          ? "No deposit was taken and that time is free again. Pick your services and a time below to try again."
-          : "We couldn't tell if that booking went through. If you paid the deposit, you'll have a receipt by email and don't need to book again. If not, pick your services and a time below.",
-      ),
-    );
-  }, [canceledRef]);
+    const d = readDraft<Draft>(DRAFT);
+    // Choices carried over from a price estimate are newer than the saved ones.
+    if (d && !preselect) {
+      restored.current = true;
+      // Storage only exists in the browser, so this has to happen after the first draw.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setKind(d.kind);
+      setSizeId(sizes.some((s) => s.id === d.sizeId) ? d.sizeId : null);
+      setLength(d.length);
+      setPicked(d.picked.filter((id) => services.some((s) => s.id === id)));
+      setWhere(d.where);
+      setAddress(d.address);
+      setContact(d.contact);
+      if (d.month >= todayKey().slice(0, 7)) {
+        setMonth(d.month);
+        setDay(d.day);
+        setTime(d.time);
+      }
+    }
+    const held = canceledRef ?? d?.ref;
+    if (held) release(held);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // The browser's Back button can also bring the page back exactly as it was left, mid-send.
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      setSending(false);
+      setToken("");
+      setTokenKey((k) => k + 1);
+      const held = readDraft<Draft>(DRAFT)?.ref;
+      if (held) release(held);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
 
   const lengthFt = kind === "car" ? null : Number(length) || null;
   const basis = { sizeClassId: kind === "car" ? sizeId : null, lengthFt };
@@ -100,11 +167,10 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
   }, [kind]);
 
   // Open times for the month shown.
-  const [slots, setSlots] = useState<{ key: string; days: DaySlots } | null>(null);
   const [slotsError, setSlotsError] = useState<string | null>(null);
   const slotsKey = `${month}|${where}|${Math.round(durationMin / 30)}`;
   useEffect(() => {
-    if (!lines.length) return;
+    if (!lines.length || releasing) return;
     let stale = false;
     getAvailability(month, where, durationMin || 60).catch(() => ({ ok: false as const, error: "We couldn't load open times. Check your connection, then try another month, or call or text us." })).then((r) => {
       if (stale) return;
@@ -117,7 +183,7 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
       stale = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slotsKey, lines.length > 0]);
+  }, [slotsKey, lines.length > 0, releasing]);
   const days = slots?.key === slotsKey ? slots.days : null;
   const daySlots = day && days?.[day] ? days[day]! : [];
   useEffect(() => {
@@ -147,6 +213,7 @@ export default function BookingForm({ catalog, canceledRef, preselect }: { catal
       notes: contact.notes,
     }).catch(() => ({ ok: false as const, error: "We couldn't send your booking. Check your connection and try again, or call or text us.", field: undefined, data: undefined }));
     if (r.ok) {
+      saveDraft(DRAFT, { kind, sizeId, length, picked, where, address, month, day, time, contact, ref: r.data!.ref } satisfies Draft);
       window.location.assign(r.data!.url);
       return;
     }
