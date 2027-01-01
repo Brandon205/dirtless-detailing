@@ -1,3 +1,4 @@
+"use client";
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -58,7 +59,7 @@ const BeforeAfterSlider = ({ beforeImage, afterImage, aspectRatio = "16/9" }) =>
     >
       {/* Before Image (Bottom Layer) */}
       <div className="absolute inset-0">
-        <Image src={beforeImage} alt="Before" draggable={false} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" priority />
+        <Image src={beforeImage} alt="Before" draggable={false} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" quality={65} />
       </div>
 
       {/* After Image (Top Layer with Clip Path) */}
@@ -68,7 +69,7 @@ const BeforeAfterSlider = ({ beforeImage, afterImage, aspectRatio = "16/9" }) =>
           clipPath: `polygon(${sliderPosition}% 0, 100% 0, 100% 100%, ${sliderPosition}% 100%)`
         }}
       >
-        <Image src={afterImage} alt="After" draggable={false} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" priority />
+        <Image src={afterImage} alt="After" draggable={false} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" quality={65} />
       </div>
 
       {/* Slider Line */}
@@ -76,10 +77,10 @@ const BeforeAfterSlider = ({ beforeImage, afterImage, aspectRatio = "16/9" }) =>
         {/* Slider Handle with Arrows */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-full shadow-lg flex items-center justify-center">
           <div className="absolute left-1 -translate-x-1">
-            <ChevronLeft size={16} className="text-gray-600" />
+            <ChevronLeft size={16} className="text-zinc-600" />
           </div>
           <div className="absolute right-1 translate-x-1">
-            <ChevronRight size={16} className="text-gray-600" />
+            <ChevronRight size={16} className="text-zinc-600" />
           </div>
         </div>
       </div>

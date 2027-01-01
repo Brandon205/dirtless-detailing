@@ -1,9 +1,7 @@
 import ProductsPage from "./components/ProductsPage";
-import { Suspense } from "react";
-export default function ProductsPageWrapper() {
-  return (
-    <Suspense fallback={<div className="flex items-center justify-center h-screen text-gray-500">Loading...</div>}>
-      <ProductsPage />
-    </Suspense>
-  );
+
+// The category comes from the URL on the server, so the product grid is in the page's HTML.
+export default async function ProductsPageWrapper({ searchParams }: { searchParams: Promise<{ category?: string | string[] }> }) {
+  const { category } = await searchParams;
+  return <ProductsPage initialCategory={typeof category === "string" ? category : undefined} />;
 }

@@ -1,12 +1,18 @@
-"use client";
-import { motion } from "framer-motion";
-import { ClipboardCheck, PhoneCall } from "lucide-react";
-import Image from "next/image";
-import "react-medium-image-zoom/dist/styles.css";
-import { topBtnVariant } from "../../../utils/animationVariations";
-import { CallLink } from "../../components/CallTracking";
-import ImageGallery from "../../components/ImageGallery";
+import { GalleryPage } from "../../components/GalleryPage";
 
+export const metadata = {
+  title: "Paint Correction & Ceramic Coating Gallery",
+  description:
+    "Explore results from our multi-stage paint correction and 3-year ceramic coating services. See real swirl removal, deep gloss, and hydrophobic water beading.",
+  alternates: { canonical: "https://www.dirtlessdetailing.com/gallery/correct" },
+  openGraph: {
+    type: "website",
+    url: "https://www.dirtlessdetailing.com/gallery/correct",
+    images: [{ url: "/assets/images/correction/ceramicBeads1.jpg", alt: "Hydrophobic water beading on a ceramic coated car" }]
+  }
+};
+
+// Photos for this gallery. The layout lives in app/components/GalleryPage.tsx.
 const baImages = [
   { src: "/assets/images/before&afters/carwashTruckBA.jpg" },
   { src: "/assets/images/before&afters/scratchesBA.png" },
@@ -57,58 +63,19 @@ const images = [
   { src: "/assets/images/correction/wheelFaces.jpg" }
 ];
 
-export default function CoatingGallery() {
+export default function CorrectCoatGallery() {
   return (
-    <div className="pb-8">
-      <div className="cover">
-        <Image
-          src="/assets/images/correction/genesis2.jpeg"
-          alt="Front Right view of Ceramic Coated Infinity Genesis in the sun"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-          quality={75}
-        />
-      </div>
-      <div className="servicepage-header">
-        <div style={{ alignItems: "center" }}>
-          <h1 className="text-center lg:text-left">
-            <span className="text-accent bold text-shadow">Exterior Correct & Coat Gallery</span>
-          </h1>
-          <strong className="page-subheading" style={{ textAlign: "center" }}>
-            Check out the gallery below to see the results and capabilities of a freshly applied Ceramic Coating. Take a look at our{" "}
-            <a href="/services/correct" className="text-blue-500">
-              Exterior Correct & Coat
-            </a>{" "}
-            page to learn more about this service!
-          </strong>
-          <div className="header-buttons">
-            <motion.a href="/contact" className="top-quote-btn" variants={topBtnVariant} whileHover="hover" transition={{ duration: 0.25 }}>
-              <ClipboardCheck color="#ffffff" className="mr-2" size={36} /> Get a Free Quote
-            </motion.a>
-            <CallLink as={motion.a} className="top-quote-btn btn-secondary" variants={topBtnVariant} whileHover="hover" transition={{ duration: 0.25 }}>
-              <PhoneCall color="#ffffff" className="mr-2" size={36} />
-              (253) 252-9758
-            </CallLink>
-          </div>
-        </div>
-      </div>
-      <h2 className="text-4xl text-white text-center font-bold mt-16">Before & After Results</h2>
-      <ImageGallery images={baImages} altLabel="Exterior Correct & Coat before and after" />
-
-      <h3 className="text-4xl text-white font-bold text-center">Finished Results</h3>
-      <ImageGallery images={images} altLabel="Exterior Correct & Coat finished results" />
-
-      <div className="max-w-90% lg:max-w-[60%] mx-auto text-center">
-        <strong className="text-white text-3xl lg:text-4xl">
-          Be sure to check out our{" "}
-          <a href="/services/correct" className="text-blue-500">
-            Correct & Coat
-          </a>{" "}
-          page for more details!
-        </strong>
-      </div>
-    </div>
+    <GalleryPage
+      hero={{
+        title: "Exterior Correct & Coat gallery",
+        lead: "The results of a multi-stage paint correction and a freshly applied ceramic coating: deep gloss, 70-95% of swirls and scratches removed, and water that beads right off.",
+        image: "/assets/images/correction/genesis2.jpeg",
+        alt: "Front right view of a ceramic coated Genesis in the sun"
+      }}
+      services={[{ label: "Exterior Correct & Coat", href: "/services/correct" }]}
+      altLabel="Exterior Correct & Coat"
+      beforeAfter={baImages}
+      results={images}
+    />
   );
 }

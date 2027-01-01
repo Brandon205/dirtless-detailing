@@ -19,7 +19,7 @@ const products = [
     category: ["Exterior"],
     rating: 3.9,
     description:
-      "One of our primary stops for our chemicals, rags, and other detailing supplies is Griots Garage. With their Tar and Sap Remover you will be able to watch any tar and sap melt away in a matter of seconds thanks to one of the best Tar and Sap removers we've tried so far!",
+      "One of our primary stops for our chemicals, rags, and other detailing supplies is Griot's Garage. With their Tar and Sap Remover you will be able to watch any tar and sap melt away in a matter of seconds thanks to one of the best Tar and Sap removers we've tried so far!",
     featured: false,
     image: "/assets/images/products/griotstarandsap.jpg",
     link: "https://amzn.to/4kAyKVx"
@@ -30,13 +30,13 @@ const products = [
     category: ["Exterior"],
     rating: 4.4,
     description:
-      "Chemically very similar to Griot's Tar and Sap Remover, CarPro's TarX is another great option for removing tar and sap from your vehicle quickly and easily. Especially right now while Griots is out of stock!",
+      "Chemically very similar to Griot's Tar and Sap Remover, CarPro's TarX is another great option for removing tar and sap from your vehicle quickly and easily. Especially right now while Griot's is out of stock!",
     featured: false,
     image: "/assets/images/products/carproTarX.jpg",
     link: "https://amzn.to/4bJtrlp"
   },
   {
-    name: "Griots 3-in-1 Wheel, Tire and Mat Cleaner",
+    name: "Griot's 3-in-1 Wheel, Tire and Mat Cleaner",
     price: 11.99,
     category: ["Wheels", "Interior"],
     rating: 4.8,
